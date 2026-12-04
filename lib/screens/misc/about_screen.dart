@@ -161,7 +161,7 @@ class AboutScreen extends StatelessWidget {
             borderRadius: BorderRadius.circular(20),
           ),
           child: Text(
-            'Version v1.2.0 stable',
+            'Version v1.3.0 stable',
             style: TextStyle(
               color: colorScheme.primary,
               fontWeight: FontWeight.bold,
