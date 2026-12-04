@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../models/task.dart';
 import '../domain/repositories/i_task_repository.dart';
 import '../utils/exception_handler.dart';
@@ -26,7 +26,7 @@ class TaskProvider extends ChangeNotifier {
       _tasks = await _repository.getTasksByProspect(prospectId);
       _error = null;
     } catch (e) {
-      _error = ExceptionHandler.getErrorMessage(e as Exception);
+      _error = ExceptionHandler.getErrorMessage(e);
     } finally {
       _isLoading = false;
       notifyListeners();
@@ -39,7 +39,7 @@ class TaskProvider extends ChangeNotifier {
       await loadTasks(task.idProspect);
       return true;
     } catch (e) {
-      _error = ExceptionHandler.getErrorMessage(e as Exception);
+      _error = ExceptionHandler.getErrorMessage(e);
       notifyListeners();
       return false;
     }
@@ -51,7 +51,7 @@ class TaskProvider extends ChangeNotifier {
       await loadTasks(task.idProspect);
       return true;
     } catch (e) {
-      _error = ExceptionHandler.getErrorMessage(e as Exception);
+      _error = ExceptionHandler.getErrorMessage(e);
       notifyListeners();
       return false;
     }
@@ -63,7 +63,7 @@ class TaskProvider extends ChangeNotifier {
       await loadTasks(prospectId);
       return true;
     } catch (e) {
-      _error = ExceptionHandler.getErrorMessage(e as Exception);
+      _error = ExceptionHandler.getErrorMessage(e);
       notifyListeners();
       return false;
     }
