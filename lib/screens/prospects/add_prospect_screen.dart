@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'dart:ui';
 import 'package:provider/provider.dart';
@@ -201,6 +201,8 @@ class _AddProspectScreenState extends State<AddProspectScreen> {
         'description': _descriptionController.text,
         'consentement_date': _consentementDate?.toIso8601String(),
         'consentement_source': _consentementSourceController.text,
+        'userId': authProvider.currentUser!.id,
+        'version': widget.prospect!.version,
       };
       success = await prospectProvider.updateProspect(
         authProvider.currentUser!.id,
