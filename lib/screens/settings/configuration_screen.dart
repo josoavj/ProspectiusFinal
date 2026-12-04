@@ -408,7 +408,7 @@ class _ConfigurationScreenState extends State<ConfigurationScreen> {
               colorScheme: colorScheme,
               children: [
                 _buildSystemInfoItem(
-                    'Version Application', 'v1.2.0 Stable', colorScheme),
+                    'Version Application', 'v1.3.0 Stable', colorScheme),
                 _buildSystemInfoItem(
                     'Moteur de base de données', _dbVersion, colorScheme),
                 _buildSystemInfoItem(
