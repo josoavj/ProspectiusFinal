@@ -127,7 +127,7 @@ class LegalDocumentScreen extends StatelessWidget {
           title: '2. Données collectées',
           paragraphs: [
             'Compte : nom, prénom, adresse e-mail, nom d’utilisateur, type de compte, mot de passe sous forme protégée et date de création.',
-            'Activité : prospects, coordonnées professionnelles ou personnelles saisies par l’utilisateur, notes, tâches, interactions, historique, documents, champs personnalisés, journaux d’audit et paramètres de l’application.',
+            'Activité : prospects, coordonnées professionnelles ou personnelles saisies par l’utilisateur, notes, tâches, interactions, historique, documents, champs personnalisés et paramètres de l’application.',
             'Configuration technique : paramètres de connexion à la base de données choisie, journaux techniques et informations nécessaires au diagnostic et à la sécurité. MariaDB est recommandée ; MySQL peut être utilisé selon la compatibilité de l’installation. Les mots de passe de base de données sont stockés dans le stockage sécurisé prévu par la plateforme lorsqu’il est disponible.',
             'L’application ne demande pas volontairement de données sensibles. N’en saisissez pas, sauf nécessité légale et garanties documentées. Les données de prospects appartiennent à l’organisation qui les collecte et doivent être traitées selon ses propres obligations.',
           ],
