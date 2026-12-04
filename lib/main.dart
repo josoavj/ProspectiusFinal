@@ -1,11 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'core/di/service_locator.dart';
 import 'providers/auth_provider.dart';
 import 'providers/prospect_provider.dart';
 import 'providers/stats_provider.dart';
-import 'providers/audit_provider.dart';
 import 'providers/task_provider.dart';
 import 'providers/document_provider.dart';
 import 'providers/custom_field_provider.dart';
@@ -37,8 +36,6 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => AuthProvider()),
         ChangeNotifierProvider(create: (_) => ProspectProvider()),
         ChangeNotifierProvider(create: (_) => StatsProvider()),
-        ChangeNotifierProvider(create: (_) => AuditNotifier()),
-        ChangeNotifierProvider(create: (_) => TransferNotifier()),
         ChangeNotifierProvider(create: (_) => TaskProvider()),
         ChangeNotifierProvider(create: (_) => DocumentProvider()),
         ChangeNotifierProvider(create: (_) => CustomFieldProvider()),
