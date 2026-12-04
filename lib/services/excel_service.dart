@@ -127,7 +127,7 @@ class ExcelService {
       AppLogger.error('Erreur lors de l\'export Excel', e, stackTrace);
       throw DatabaseException(
         message: 'Erreur lors de l\'export: $e',
-        originalException: e as Exception,
+        originalException: e is Exception ? e : null,
         stackTrace: stackTrace,
       );
     }
