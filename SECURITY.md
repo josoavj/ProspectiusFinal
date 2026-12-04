@@ -52,4 +52,4 @@ Si vous pensez avoir découvert une faille de sécurité, nous vous remercions d
 Nous analysons chaque signalement avec le plus grand sérieux et vous répondrons sous 48 heures.
 
 ---
-*Prospectius : Gérez vos ventes, nous gérons la sécurité. APEXNova Labs © 2025*
+Prospectius : Gérez vos ventes, nous gérons la sécurité. APEXNova Labs · © 2025-2026 Josoa Vonjiniaina
