@@ -34,6 +34,7 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 - La récupération par code change le mot de passe et consomme le code dans une même transaction (`lib/data/repositories/auth_repository_impl.dart`).
 - `roles.sql` supprime le compte anonyme local qui empêchait les comptes par rôle de se connecter (`scripts/Database/roles.sql`).
 - La licence est livrée avec l'application : acceptation dans l'installeur Windows, fichier dans le zip, le tar.gz et le `.deb`, et propriétés de l'exécutable Windows au nom du titulaire (`.github/workflows/`, `scripts/windows_installer/prospectius_setup.iss`, `windows/runner/Runner.rc`).
+- Le site, le README et l'application indiquent la bonne version de Flutter (3.47), la purge manuelle par l'administrateur et les fonctions réelles ; les journaux d'audit, qui ne sont plus écrits, ne figurent plus dans les données collectées (`presentation/`).
 - Les textes juridiques de l'application renvoient à la licence et décrivent la conservation des comptes désactivés (`lib/screens/legal/legal_document_screen.dart`).
 
 ### Supprimé
