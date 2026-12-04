@@ -30,6 +30,8 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 - Les erreurs qui ne sont pas des `Exception` affichent un message au lieu de faire planter la gestion d'erreur (`lib/utils/exception_handler.dart`).
 - La migration retrouve le vrai nom de l'index `UNIQUE (nom, prenom)` avant de le supprimer (`lib/services/migration_service.dart`).
 - Un refus de droit sur une colonne (erreur 1143) affiche aussi le message de droits insuffisants (`lib/services/mysql_service.dart`).
+- Un refus de droit dans une transaction affiche le message de droits insuffisants au lieu de l'erreur SQL brute (`lib/services/mysql_service.dart`).
+- La récupération par code change le mot de passe et consomme le code dans une même transaction (`lib/data/repositories/auth_repository_impl.dart`).
 - `roles.sql` supprime le compte anonyme local qui empêchait les comptes par rôle de se connecter (`scripts/Database/roles.sql`).
 - La licence est livrée avec l'application : acceptation dans l'installeur Windows, fichier dans le zip, le tar.gz et le `.deb`, et propriétés de l'exécutable Windows au nom du titulaire (`.github/workflows/`, `scripts/windows_installer/prospectius_setup.iss`, `windows/runner/Runner.rc`).
 - Les textes juridiques de l'application renvoient à la licence et décrivent la conservation des comptes désactivés (`lib/screens/legal/legal_document_screen.dart`).
