@@ -1,3 +1,6 @@
+<p align="center">
+  <img src="https://github.com/josoavj/ProspectiusFinal/blob/master/assets/images/logo-mark.svg" alt="Prospectius Logo" width="150"/>
+</p>
 
 <h1 align="center">Prospectius</h1>
 
