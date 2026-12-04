@@ -65,4 +65,4 @@ Implémente l'accès aux données. Elle communique avec le serveur MySQL via des
 
 ---
 
-*Prospectius : Une base solide pour une croissance sereine. APEXNova Labs © 2025*
+Prospectius : Une base solide pour une croissance sereine. APEXNova Labs · © 2025-2026 Josoa Vonjiniaina
