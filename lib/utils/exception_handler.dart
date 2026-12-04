@@ -78,7 +78,7 @@ class NotFoundException extends AppException {
 
 /// Classe helper pour gérer les erreurs et les convertir en messages utilisateur
 class ExceptionHandler {
-  static String getErrorMessage(Exception e) {
+  static String getErrorMessage(Object e) {
     if (e is AppException) {
       return e.message;
     }
