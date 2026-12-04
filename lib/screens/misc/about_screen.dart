@@ -255,7 +255,7 @@ class AboutScreen extends StatelessWidget {
                       _buildFeatureTile(
                           Icons.verified_user_outlined,
                           'Conformité RGPD',
-                          'Suivi natif du consentement et purge automatique des données.'),
+                          'Suivi du consentement et purge des données supprimées par l’administrateur.'),
                       _buildFeatureTile(Icons.lock_outline, 'Protection BCrypt',
                           'Chiffrement de niveau militaire pour tous les accès utilisateurs.'),
                     ]),
