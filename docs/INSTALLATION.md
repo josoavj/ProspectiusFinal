@@ -45,6 +45,8 @@ Une fois le moteur installé, il faut lui donner la structure nécessaire pour a
 
    Lors d'une mise à jour, installez d'abord la nouvelle version sur le poste administrateur : c'est lui qui met à jour la structure de la base.
 
+   `roles.sql` supprime le compte anonyme `''@'localhost'`, qui bloquerait ces comptes. Si la connexion reste refusée (« Access denied »), lancez `mysql_secure_installation` pour supprimer les autres comptes anonymes.
+
 ---
 
 ## Étape 3 : Lancer Prospectius
