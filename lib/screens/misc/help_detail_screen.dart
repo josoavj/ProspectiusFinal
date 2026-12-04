@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'dart:io';
 import '../../utils/app_logger.dart';
 
@@ -205,7 +205,8 @@ class HelpDetailScreen extends StatelessWidget {
         _buildParagraph(
           'Depuis « Mot de passe oublié ? », saisissez l’adresse e-mail de l’administrateur, '
           'le code de récupération et un nouveau mot de passe conforme aux règles de sécurité. '
-          'Le code est consommé après une récupération réussie et ne peut pas être réutilisé.',
+          'Le code est consommé après une récupération réussie et ne peut pas être réutilisé. '
+          'Faites-le depuis le poste administrateur (compte MySQL prospectius_admin).',
         ),
         const SizedBox(height: 24),
         _buildSectionTitle('Régénérer un code'),
