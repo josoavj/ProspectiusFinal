@@ -102,11 +102,17 @@ class MySQLService {
   /// d'erreur), sur une connexion du pool quand il est disponible.
   Future<T?> transaction<T>(
     Future<T> Function(mysql.TransactionContext) block,
-  ) {
-    if (_usePool && _pool.isInitialized) {
-      return _pool.execute((connection) => connection.transaction(block));
+  ) async {
+    try {
+      if (_usePool && _pool.isInitialized) {
+        return await _pool
+            .execute((connection) => connection.transaction(block));
+      }
+      return await getConnection().transaction(block);
+    } on mysql.MySqlException catch (e, stackTrace) {
+      if (!_isPrivilegeError(e)) rethrow;
+      throw _permissionDenied(e, stackTrace);
     }
-    return getConnection().transaction(block);
   }
 
   Future<void> _connectInternal(
@@ -330,13 +336,7 @@ class MySQLService {
         LoggingService()
             .logError('Erreur SQL (tentative $retryCount): $e', stackTrace);
         if (e is mysql.MySqlException && _isPrivilegeError(e)) {
-          throw DatabaseException(
-            message:
-                'Votre compte MySQL n\'a pas les droits pour cette action.',
-            code: 'DB_PERMISSION_DENIED',
-            originalException: e,
-            stackTrace: stackTrace,
-          );
+          throw _permissionDenied(e, stackTrace);
         }
         final canRetry = _isReadOnly(sql) && _isConnectionFailure(e);
         if (!canRetry) {
@@ -365,6 +365,17 @@ class MySQLService {
   /// 1044 : base refusée, 1142 : table refusée, 1143 : colonne refusée.
   bool _isPrivilegeError(mysql.MySqlException e) =>
       const {1044, 1142, 1143}.contains(e.errorNumber);
+
+  DatabaseException _permissionDenied(
+    mysql.MySqlException e,
+    StackTrace stackTrace,
+  ) =>
+      DatabaseException(
+        message: 'Votre compte MySQL n\'a pas les droits pour cette action.',
+        code: 'DB_PERMISSION_DENIED',
+        originalException: e,
+        stackTrace: stackTrace,
+      );
 
   bool _isReadOnly(String sql) {
     final normalized = sql.trimLeft().toLowerCase();
