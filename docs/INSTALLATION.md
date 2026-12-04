@@ -43,6 +43,8 @@ Une fois le moteur installé, il faut lui donner la structure nécessaire pour a
    - Le **poste administrateur** se connecte avec `prospectius_admin`.
    - Les **autres postes** se connectent avec `prospectius_commercial`.
 
+   La création du premier administrateur, la récupération par code et la régénération du code se font depuis un poste connecté avec `prospectius_admin`. Sur un poste commercial, l'application affiche un message de droits insuffisants.
+
    Lors d'une mise à jour, installez d'abord la nouvelle version sur le poste administrateur : c'est lui qui met à jour la structure de la base.
 
    `roles.sql` supprime le compte anonyme `''@'localhost'`, qui bloquerait ces comptes. Si la connexion reste refusée (« Access denied »), lancez `mysql_secure_installation` pour supprimer les autres comptes anonymes.
