@@ -35,7 +35,7 @@ Implémente l'accès aux données. Elle communique avec le serveur MySQL via des
 
 ## Services Techniques Majeurs
 
-1. **MySQL Engine** (`mysql_service.dart`, `connection_pool_service.dart`) : connexions, pool rétabli après chaque reconnexion, messages clairs quand le compte MySQL manque de droits.
+1. **MySQL Engine** (`mysql_service.dart`, `connection_pool_service.dart`) : connexions, pool rétabli après chaque reconnexion, transactions sur une connexion du pool (`MySQLService.transaction`), messages clairs quand le compte MySQL manque de droits.
 2. **Backup Service** (`backup_service.dart`) : export SQL complet (structure et données), avec échappement compatible MySQL (`toSqlLiteral`).
 3. **Migration Service** (`migration_service.dart`) : met à jour le schéma. Ignoré sur les postes dont le compte MySQL n'a pas les droits de schéma.
 4. **Auth Repository** (`auth_repository_impl.dart`) : BCrypt, création atomique du premier administrateur, désactivation des comptes au lieu de leur suppression.
@@ -54,6 +54,8 @@ Implémente l'accès aux données. Elle communique avec le serveur MySQL via des
 
 ## Recent structural changes
 
+- 2026-12-04 · added MySQLService.transaction · repositories run transactions on a pooled connection instead of the shared one
+- 2026-12-04 · added LICENSE · proprietary license (Josoa Vonjiniaina)
 - 2026-12-04 · added scripts/Database/roles.sql · per-role MySQL users (admin, commercial)
 - 2026-12-04 · added Account.is_active (migration add_account_is_active) · accounts are deactivated, not deleted
 - 2026-12-04 · removed lib/services/cache_service.dart · per-process cache served stale data across workstations
