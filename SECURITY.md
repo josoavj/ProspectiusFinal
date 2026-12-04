@@ -4,7 +4,7 @@ Ce document vous explique comment Prospectius protège vos informations les plus
 
 ---
 
-## 🛡️ Les piliers de votre protection (Version 1.2.0)
+## 🛡️ Les piliers de votre protection (Version 1.3.0)
 
 ### 1. Souveraineté Totale des Données
 Contrairement aux outils CRM classiques dans le "Cloud", Prospectius stocke vos informations **localement** ou sur votre propre serveur MySQL. Vos contacts, vos contrats et vos stratégies ne transitent jamais par nos serveurs. Vous possédez vos données, physiquement.
