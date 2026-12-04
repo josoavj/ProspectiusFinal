@@ -24,7 +24,7 @@ class AuthRepositoryImpl implements IAuthRepository {
     final recoveryCode = _generateRecoveryCode();
     final recoveryHash = BCrypt.hashpw(recoveryCode, BCrypt.gensalt());
 
-    await _mysqlService.getConnection().transaction((ctx) async {
+    await _mysqlService.transaction((ctx) async {
       // FOR UPDATE bloque une seconde création simultanée jusqu'au commit.
       final existing =
           await ctx.query('SELECT COUNT(*) AS total FROM Account FOR UPDATE');
