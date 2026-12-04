@@ -53,15 +53,18 @@ jobs:
           mkdir -p release/bundle release/Database
           cp -R build/linux/x64/release/bundle/. release/bundle/
           cp -R scripts/Database/. release/Database/
+          cp LICENSE release/LICENSE
           tar -czf prospectius-linux-x64.tar.gz \
-            -C release bundle Database
+            -C release bundle Database LICENSE
 
           mkdir -p package/DEBIAN package/opt/prospectius \
             package/usr/bin package/usr/share/applications \
             package/usr/share/icons/hicolor/256x256/apps \
-            package/usr/share/prospectius/Database
+            package/usr/share/prospectius/Database \
+            package/usr/share/doc/prospectius
           cp -R build/linux/x64/release/bundle/. package/opt/prospectius/
           cp -R scripts/Database/. package/usr/share/prospectius/Database/
+          cp LICENSE package/usr/share/doc/prospectius/copyright
           cp assets/images/icon.png package/usr/share/icons/hicolor/256x256/apps/prospectius.png
           ln -s /opt/prospectius/prospectius package/usr/bin/prospectius
           cat > package/usr/share/applications/prospectius.desktop <<'EOF'
@@ -80,7 +83,7 @@ jobs:
           Section: office
           Priority: optional
           Architecture: amd64
-          Maintainer: APEXNova Labs <josoavonjiniaina13@gmail.com>
+          Maintainer: Josoa Vonjiniaina <josoavonjiniaina13@gmail.com>
           Depends: libgtk-3-0, libsecret-1-0, libc6, libstdc++6
           Description: CRM desktop Prospectius
            Gestion de prospects, pipeline commercial et suivi des interactions.
