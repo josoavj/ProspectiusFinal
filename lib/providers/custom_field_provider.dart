@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../models/custom_field.dart';
 import '../domain/repositories/i_custom_field_repository.dart';
 import '../utils/exception_handler.dart';
@@ -26,7 +26,7 @@ class CustomFieldProvider extends ChangeNotifier {
       _fields = await _repository.getCustomFields();
       _error = null;
     } catch (e) {
-      _error = ExceptionHandler.getErrorMessage(e as Exception);
+      _error = ExceptionHandler.getErrorMessage(e);
     } finally {
       _isLoading = false;
       notifyListeners();
@@ -39,7 +39,7 @@ class CustomFieldProvider extends ChangeNotifier {
       _prospectValues[prospectId] = values;
       notifyListeners();
     } catch (e) {
-      _error = ExceptionHandler.getErrorMessage(e as Exception);
+      _error = ExceptionHandler.getErrorMessage(e);
     }
   }
 
@@ -52,7 +52,7 @@ class CustomFieldProvider extends ChangeNotifier {
       await loadValuesForProspect(prospectId);
       return true;
     } catch (e) {
-      _error = ExceptionHandler.getErrorMessage(e as Exception);
+      _error = ExceptionHandler.getErrorMessage(e);
       return false;
     }
   }
@@ -63,7 +63,7 @@ class CustomFieldProvider extends ChangeNotifier {
       await loadFields();
       return true;
     } catch (e) {
-      _error = ExceptionHandler.getErrorMessage(e as Exception);
+      _error = ExceptionHandler.getErrorMessage(e);
       return false;
     }
   }
