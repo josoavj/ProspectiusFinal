@@ -98,6 +98,17 @@ class MySQLService {
     return _connection!;
   }
 
+  /// Exécute [block] dans une transaction (commit, ou rollback en cas
+  /// d'erreur), sur une connexion du pool quand il est disponible.
+  Future<T?> transaction<T>(
+    Future<T> Function(mysql.TransactionContext) block,
+  ) {
+    if (_usePool && _pool.isInitialized) {
+      return _pool.execute((connection) => connection.transaction(block));
+    }
+    return getConnection().transaction(block);
+  }
+
   Future<void> _connectInternal(
     MySQLConfig config, {
     bool runMigrations = true,
