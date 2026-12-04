@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'dart:io';
 import '../../utils/app_logger.dart';
 
@@ -627,7 +627,7 @@ class AboutScreen extends StatelessWidget {
         ),
         const SizedBox(height: 24),
         Text(
-          '© 2025 APEXNova Labs. Tous droits réservés.',
+          '© 2025-2026 Josoa Vonjiniaina (APEXNova Labs). Tous droits réservés.',
           style: TextStyle(color: colorScheme.outline, fontSize: 12),
         ),
         const SizedBox(height: 4),
