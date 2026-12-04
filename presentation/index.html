@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#2563EB">
-<title>Prospectius – Le CRM sécurisé, collaboratif et centré sur l’humain</title>
-<meta name="description" content="Prospectius : logiciel de gestion de prospects (CRM) pour Windows et Linux. Pipeline Kanban, données sur votre base MySQL, rôles Admin/Commercial, prêt pour le RGPD.">
-<meta property="og:title" content="Prospectius – CRM sécurisé et collaboratif">
+<title>Prospectius : CRM de bureau pour Windows et Linux</title>
+<meta name="description" content="Prospectius : logiciel de gestion de prospects (CRM) pour Windows et Linux. Pipeline Kanban, données sur votre base MySQL, rôles Admin/Commercial, suivi du consentement (RGPD).">
+<meta property="og:title" content="Prospectius : CRM de bureau pour Windows et Linux">
 <meta property="og:description" content="Gérez vos prospects en glisser-déposer. Vos données restent sur votre base MySQL.">
 <meta property="og:image" content="https://opengraph.githubassets.com/cf29399392d705afae773512a9798908a20effccb9c17c4cd85ff454258ea418/josoavj/ProspectiusFinal">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -48,9 +48,9 @@
       </div>
       <ul class="badges" aria-label="Informations clés">
         <li>Version 1.3.0</li>
-        <li>Flutter ≥ 3.16.0</li>
+        <li>Flutter ≥ 3.47</li>
         <li>Windows et Linux</li>
-        <li>Prêt pour le RGPD</li>
+        <li>Outils RGPD</li>
       </ul>
 
       <div class="win" aria-label="Aperçu de l’application">
@@ -85,17 +85,18 @@
     <div class="wrap">
       <div class="head">
         <h2>Tout ce qu’il faut pour suivre vos prospects</h2>
-        <p>Prospectius allie la puissance d’un outil professionnel à la simplicité d’une interface moderne et intuitive.</p>
+        <p>Prospects, relances, rôles et sauvegardes se gèrent dans la même application, sur votre propre base.</p>
       </div>
       <div class="features">
         <article class="f">
           <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
           <h3>Sécurité et confidentialité</h3>
           <ul>
-            <li><strong>Souveraineté des données</strong><span>Vos informations restent sur votre base MySQL. Aucun stockage cloud tiers.</span></li>
-            <li><strong>Protection des accès</strong><span>Mots de passe hachés avec BCrypt, identifiants stockés de façon sécurisée.</span></li>
+            <li><strong>Données chez vous</strong><span>Vos informations restent sur votre base MySQL. Aucun stockage cloud tiers.</span></li>
+            <li><strong>Protection des accès</strong><span>Mots de passe hachés avec BCrypt ; le mot de passe de la base est rangé dans le coffre sécurisé du système.</span></li>
+            <li><strong>Récupération du compte admin</strong><span>Un code à usage unique, à enregistrer dans un fichier à la création du compte.</span></li>
             <li><strong>Sauvegardes SQL</strong><span>Exportez toute votre base (structure et données) en un clic.</span></li>
-            <li><strong>Prêt pour le RGPD</strong><span>Suivi assisté du consentement et purge automatique des données anciennes.</span></li>
+            <li><strong>Outils RGPD</strong><span>Date et source du consentement sur chaque fiche, et purge par l’administrateur des prospects supprimés depuis plus de 30 jours.</span></li>
           </ul>
         </article>
         <article class="f">
@@ -103,8 +104,9 @@
           <h3>Pilotage visuel et productivité</h3>
           <ul>
             <li><strong>Pipeline Kanban</strong><span>Glissez-déposez vos prospects entre Intéressé, Négociation, Converti et Perdu.</span></li>
-            <li><strong>Assistant de création</strong><span>Un parcours en 5 étapes pour ne manquer aucun détail.</span></li>
+            <li><strong>Assistant de création</strong><span>La saisie d’un prospect en 5 étapes.</span></li>
             <li><strong>Multi-téléphonie</strong><span>Jusqu’à 3 numéros par prospect, avec formatage automatique malgache (+261).</span></li>
+            <li><strong>Statistiques et export</strong><span>Taux de conversion, et export des prospects vers Excel.</span></li>
           </ul>
         </article>
         <article class="f">
@@ -113,16 +115,16 @@
           <ul>
             <li><strong>Parcours du prospect</strong><span>Consultez l’historique complet des changements de statut.</span></li>
             <li><strong>Suivi des échanges</strong><span>Gardez la trace de chaque appel, e-mail ou réunion.</span></li>
-            <li><strong>Accès par rôle (RBAC)</strong><span>Rôles Admin et Commercial pour collaborer en toute sécurité.</span></li>
+            <li><strong>Tâches et documents</strong><span>Chaque fiche regroupe ses tâches et ses documents joints.</span></li>
+            <li><strong>Accès par rôle (RBAC)</strong><span>Rôles Administrateur, Commercial et Utilisateur dans l’application, et un compte MySQL par rôle qui limite les droits sur la base.</span></li>
           </ul>
         </article>
         <article class="f">
           <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 17a8 8 0 1116 0"/><path d="M12 17l4-6"/></svg></div>
-          <h3>Performance et robustesse</h3>
+          <h3>Fiabilité</h3>
           <ul>
-            <li><strong>Architecture modulaire</strong><span>Un code organisé par domaine métier, simple à maintenir.</span></li>
-            <li><strong>Diagnostic système</strong><span>Un tableau de bord de santé pour surveiller votre serveur MySQL.</span></li>
-            <li><strong>Connexion résiliente</strong><span>Reconnexion automatique à la base de données.</span></li>
+            <li><strong>Diagnostic système</strong><span>Version du serveur, mode de connexion et état de la base, dans les paramètres.</span></li>
+            <li><strong>Connexion résiliente</strong><span>Reconnexion automatique à la base après une coupure réseau.</span></li>
           </ul>
           <div class="keys"><span><kbd>Ctrl</kbd>+<kbd>F</kbd> Rechercher</span><span><kbd>Ctrl</kbd>+<kbd>N</kbd> Nouveau</span><span><kbd>F5</kbd> Actualiser</span></div>
         </article>
@@ -139,12 +141,12 @@
       <div class="dl">
         <div class="os">
           <h3>Windows</h3>
-          <p>Executables Windows <code>.zip</code> à décompresser, ou le setup automatique <code>.exe</code> pour une installation facile et rapide.</p>
+          <p>Archive <code>.zip</code> à décompresser, ou installateur <code>.exe</code>.</p>
           <a class="btn white" href="https://github.com/josoavj/ProspectiusFinal/releases/latest" target="_blank" rel="noopener">Télécharger pour Windows</a>
         </div>
         <div class="os">
           <h3>Linux</h3>
-          <p>Exécutable Linux <code>.deb</code>  à installer, ou <code>.tar.gz</code> à décompresser et exécuter.</p>
+          <p>Paquet <code>.deb</code> pour Debian et Ubuntu, ou archive <code>.tar.gz</code> à décompresser.</p>
           <a class="btn white" href="https://github.com/josoavj/ProspectiusFinal/releases/latest" target="_blank" rel="noopener">Télécharger pour Linux</a>
         </div>
         <div class="os src">
@@ -162,7 +164,7 @@
       <div class="head"><h2>Installation en trois étapes</h2><p>Pour les utilisateurs en production. Le poste administrateur prépare la base au premier lancement.</p></div>
       <ol class="steps">
         <li><h3>Installez le serveur</h3><p>Installez MariaDB ou MySQL sur votre machine ou votre réseau, puis créez les comptes par rôle avec <code>roles.sql</code>.</p></li>
-        <li><h3>Installez le logiciel</h3><p>Installez <code>prospectius-windows-x64.zip</code> ou le setup automatique <code>.exe</code> (Windows) ou l’exécutable Linux.</p></li>
+        <li><h3>Installez le logiciel</h3><p>Sous Windows, lancez <code>Prospectius_Setup_v1.3.0.exe</code> ou décompressez <code>prospectius-windows-x64.zip</code>. Sous Linux, installez le <code>.deb</code> ou décompressez <code>prospectius-linux-x64.tar.gz</code>.</p></li>
         <li><h3>Connectez-vous</h3><p>Saisissez le compte <code>prospectius_admin</code> sur le poste administrateur, <code>prospectius_commercial</code> sur les autres. La structure de la base est préparée automatiquement. La récupération d’un compte administrateur se fait depuis le poste administrateur.</p></li>
       </ol>
       <div class="dev">
@@ -213,7 +215,7 @@
   <div class="wrap">
     <div class="footer-brand">
       <img src="assets/logo-white.svg" height="30" alt="Prospectius">
-      <p>Un CRM desktop moderne pour garder le contrôle de vos prospects et de vos données.</p>
+      <p>CRM de bureau pour Windows et Linux. Vos données restent sur votre base MySQL.</p>
       <small>© 2025-2026 Josoa Vonjiniaina (APEXNova Labs) · Prospectius · <a href="https://github.com/josoavj/ProspectiusFinal/blob/master/LICENSE" target="_blank" rel="noopener">Licence propriétaire</a></small>
     </div>
     <div class="footer-links">
