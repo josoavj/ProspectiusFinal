@@ -336,17 +336,21 @@ class MigrationService {
       final applied = await getAppliedMigrations();
       if (applied.contains(migrationName)) return;
 
-      // MySQL nomme l'index d'après sa première colonne.
-      await _connection.query('ALTER TABLE Account DROP INDEX nom');
+      // Le nom de l'index dépend de l'installation : on le lit dans le schéma.
+      final indexes = await _connection.query(
+        'SELECT DISTINCT INDEX_NAME FROM information_schema.STATISTICS '
+        'WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? '
+        'AND NON_UNIQUE = 0 AND SEQ_IN_INDEX = 1 AND COLUMN_NAME = ?',
+        ['Account', 'nom'],
+      );
+      for (final row in indexes) {
+        final name = row[0].toString().replaceAll('`', '``');
+        await _connection.query('ALTER TABLE Account DROP INDEX `$name`');
+      }
 
       await recordMigration(migrationName);
       AppLogger.success('Contrainte UNIQUE (nom, prenom) supprimée');
     } catch (e, stackTrace) {
-      if (e.toString().contains("Can't DROP") ||
-          e.toString().contains('1091')) {
-        await recordMigration(migrationName);
-        return;
-      }
       AppLogger.error('Erreur suppression UNIQUE (nom, prenom)', e, stackTrace);
       rethrow;
     }
