@@ -362,9 +362,9 @@ class MySQLService {
     }
   }
 
-  /// 1044 : accès refusé à la base, 1142 : commande refusée sur une table.
+  /// 1044 : base refusée, 1142 : table refusée, 1143 : colonne refusée.
   bool _isPrivilegeError(mysql.MySqlException e) =>
-      e.errorNumber == 1044 || e.errorNumber == 1142;
+      const {1044, 1142, 1143}.contains(e.errorNumber);
 
   bool _isReadOnly(String sql) {
     final normalized = sql.trimLeft().toLowerCase();
