@@ -13,7 +13,10 @@
 ; Informations de l'application
 AppName=Prospectius
 AppVersion={#AppVersion}
-AppPublisher=APEXNova Labs
+AppPublisher=Josoa Vonjiniaina (APEXNova Labs)
+AppCopyright=Copyright (C) 2025-2026 Josoa Vonjiniaina. All rights reserved.
+; Fichier généré par le workflow Windows (LICENSE en UTF-8 avec BOM).
+LicenseFile=..\..\LICENSE.txt
 AppPublisherURL=https://github.com/josoavj/ProspectiusFinal
 DefaultDirName={autopf}\Prospectius
 DefaultGroupName=Prospectius
@@ -36,6 +39,7 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 ; IMPORTANT : On inclut l'exécutable ET toutes les DLL nécessaires
 ; Les chemins sont relatifs à l'emplacement de ce fichier .iss
 Source: "..\..\build\windows\x64\runner\Release\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "..\..\LICENSE.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\Database\*"; DestDir: "{app}\Database"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "..\..\VC_redist.x64.exe"; DestDir: "{tmp}"; Flags: deleteafterinstall
 
