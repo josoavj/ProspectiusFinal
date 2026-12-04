@@ -15,17 +15,14 @@ class MockResultRow extends Mock implements ResultRow {}
 class MockTransactionContext extends Mock implements TransactionContext {}
 
 /// Exécute le bloc de transaction directement sur le contexte simulé.
-class FakeConnection extends Fake implements MySqlConnection {
-  FakeConnection(this.ctx);
+class TransactionalMySQLService extends MockMySQLService {
+  TransactionalMySQLService(this.ctx);
 
   final TransactionContext ctx;
 
   @override
-  Future<T?> transaction<T>(
-    Future<T> Function(TransactionContext) queryBlock, {
-    Function(Object)? onError,
-  }) =>
-      queryBlock(ctx);
+  Future<T?> transaction<T>(Future<T> Function(TransactionContext) block) =>
+      block(ctx);
 }
 
 void main() {
@@ -85,7 +82,7 @@ void main() {
       when(() => versionResult.first).thenReturn(row);
       when(() => ctx.query(any(that: contains('SELECT version')), any()))
           .thenAnswer((_) async => versionResult);
-      when(() => mockMySQL.getConnection()).thenReturn(FakeConnection(ctx));
+      repository = ProspectRepositoryImpl(TransactionalMySQLService(ctx));
 
       await expectLater(
         repository.updateProspect(
@@ -104,7 +101,7 @@ void main() {
         throwsA(isA<ValidationException>()
             .having((e) => e.code, 'code', 'MISSING_AUTHOR')),
       );
-      verifyNever(() => mockMySQL.getConnection());
+      verifyZeroInteractions(mockMySQL);
     });
   });
 }
