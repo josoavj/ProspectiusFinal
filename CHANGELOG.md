@@ -2,7 +2,7 @@
 
 Toutes les modifications notables de ce projet seront documentées dans ce fichier.
 
-## [1.3.0] - 2026-10-30
+## [1.3.0] - 2026-12-04
 
 ### Modifié
 
@@ -29,6 +29,9 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 - Le premier administrateur et son code de récupération sont créés dans une seule transaction (`lib/data/repositories/auth_repository_impl.dart`).
 - Les erreurs qui ne sont pas des `Exception` affichent un message au lieu de faire planter la gestion d'erreur (`lib/utils/exception_handler.dart`).
 - La migration retrouve le vrai nom de l'index `UNIQUE (nom, prenom)` avant de le supprimer (`lib/services/migration_service.dart`).
+- Un refus de droit sur une colonne (erreur 1143) affiche aussi le message de droits insuffisants (`lib/services/mysql_service.dart`).
+- `roles.sql` supprime le compte anonyme local qui empêchait les comptes par rôle de se connecter (`scripts/Database/roles.sql`).
+- Les textes juridiques de l'application renvoient à la licence et décrivent la conservation des comptes désactivés (`lib/screens/legal/legal_document_screen.dart`).
 
 ### Supprimé
 
