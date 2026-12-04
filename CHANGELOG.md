@@ -31,6 +31,7 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 - La migration retrouve le vrai nom de l'index `UNIQUE (nom, prenom)` avant de le supprimer (`lib/services/migration_service.dart`).
 - Un refus de droit sur une colonne (erreur 1143) affiche aussi le message de droits insuffisants (`lib/services/mysql_service.dart`).
 - `roles.sql` supprime le compte anonyme local qui empêchait les comptes par rôle de se connecter (`scripts/Database/roles.sql`).
+- La licence est livrée avec l'application : acceptation dans l'installeur Windows, fichier dans le zip, le tar.gz et le `.deb`, et propriétés de l'exécutable Windows au nom du titulaire (`.github/workflows/`, `scripts/windows_installer/prospectius_setup.iss`, `windows/runner/Runner.rc`).
 - Les textes juridiques de l'application renvoient à la licence et décrivent la conservation des comptes désactivés (`lib/screens/legal/legal_document_screen.dart`).
 
 ### Supprimé
@@ -165,4 +166,4 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 - Support multi-plateforme Windows/Linux.
 
 ---
-*Réalisé par APEXNova Labs © 2025*
+Réalisé par APEXNova Labs · © 2025-2026 Josoa Vonjiniaina
