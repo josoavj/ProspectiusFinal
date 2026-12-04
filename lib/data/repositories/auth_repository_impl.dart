@@ -195,29 +195,33 @@ class AuthRepositoryImpl implements IAuthRepository {
     String recoveryCode,
     String newPassword,
   ) async {
-    final results = await _mysqlService.query(
-      'SELECT a.*, r.code_hash FROM Account a JOIN AdminRecovery r ON r.email = a.email WHERE a.email = ? AND a.type_compte = ? AND r.used_at IS NULL',
-      [email, 'Administrateur'],
-    );
-    if (results.isEmpty ||
-        !BCrypt.checkpw(recoveryCode, results.first['code_hash'] as String)) {
-      throw AuthException(
-        message: 'Adresse e-mail ou code de récupération incorrect.',
-        code: 'INVALID_RECOVERY',
-      );
-    }
-
-    final userId = results.first['id_compte'];
     final passwordHash = BCrypt.hashpw(newPassword, BCrypt.gensalt());
-    await _mysqlService.query(
-      'UPDATE Account SET password = ? WHERE id_compte = ?',
-      [passwordHash, userId],
-    );
-    await _mysqlService.query(
-      'UPDATE AdminRecovery SET used_at = NOW() WHERE email = ?',
-      [email],
-    );
-    return Account.fromJson(results.first.toColumnMap());
+
+    final account = await _mysqlService.transaction((ctx) async {
+      // FOR UPDATE : un même code envoyé par deux postes ne sert qu'une fois.
+      final results = await ctx.query(
+        'SELECT a.*, r.code_hash FROM Account a JOIN AdminRecovery r ON r.email = a.email WHERE a.email = ? AND a.type_compte = ? AND r.used_at IS NULL FOR UPDATE',
+        [email, 'Administrateur'],
+      );
+      if (results.isEmpty ||
+          !BCrypt.checkpw(recoveryCode, results.first['code_hash'] as String)) {
+        throw AuthException(
+          message: 'Adresse e-mail ou code de récupération incorrect.',
+          code: 'INVALID_RECOVERY',
+        );
+      }
+
+      await ctx.query(
+        'UPDATE Account SET password = ? WHERE id_compte = ?',
+        [passwordHash, results.first['id_compte']],
+      );
+      await ctx.query(
+        'UPDATE AdminRecovery SET used_at = NOW() WHERE email = ?',
+        [email],
+      );
+      return Account.fromJson(results.first.toColumnMap());
+    });
+    return account!;
   }
 
   @override
