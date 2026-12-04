@@ -10,6 +10,7 @@
   <img src="https://img.shields.io/badge/flutter-%3E%3D3.16.0-blue" alt="Flutter">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux-blue" alt="Platform">
   <img src="https://img.shields.io/badge/security-RGPD--ready-green" alt="Security">
+  <img src="https://img.shields.io/badge/licence-propri%C3%A9taire-red" alt="Licence propriétaire">
 </p>
 
 ## Votre partenaire de croissance
@@ -50,9 +51,9 @@ Prospectius transforme la gestion de vos prospects en une expérience fluide et 
 2.  **Logiciel** : Téléchargez et lancez `Prospectius_Setup.exe` (Windows) ou l'exécutable Linux.
 3.  **Connexion** : Saisissez vos accès lors du premier lancement. L'application prépare la base de données automatiquement.
 
-### Développeurs (Open Source)
+### Développeurs
 
-Consultez notre [Guide de Démarrage Rapide](./docs/QUICKSTART.md) pour configurer votre environnement Flutter et contribuer au projet.
+Le code est consultable, mais sa modification et sa redistribution demandent une autorisation écrite (voir [Licence](#licence)). Les développeurs autorisés trouveront dans le [Guide de Démarrage Rapide](./docs/QUICKSTART.md) la configuration de leur environnement Flutter.
 
 ---
 
@@ -62,9 +63,14 @@ Consultez notre [Guide de Démarrage Rapide](./docs/QUICKSTART.md) pour configur
 - [Guide d'Installation détaillé](./docs/INSTALLATION.md)
 - [Journal des Modifications (Changelog)](./CHANGELOG.md)
 
+## Licence
+
+Prospectius est un logiciel propriétaire : © 2025-2026 Josoa Vonjiniaina (APEXNova Labs), tous droits réservés.
+Vous pouvez consulter le code et utiliser gratuitement les versions officielles pour vos besoins internes. La modification, la redistribution et toute exploitation commerciale sont interdites sans autorisation écrite. Voir le fichier [LICENSE](./LICENSE).
+
 ## Équipe & Support
 
 - **Développement & Architecture** : [josoavj](https://github.com/josoavj) (FullStack Developer)
 
 ---
-*Réalisé avec passion par APEXNova Labs © 2025*
+*Réalisé avec passion par APEXNova Labs · © 2025-2026 Josoa Vonjiniaina*
