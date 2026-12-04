@@ -52,7 +52,7 @@ Cette partie s'adresse aux développeurs ayant reçu l'autorisation écrite du t
 
 ### 1. Environnement
 
-- Flutter 3.16+
+- Flutter 3.47+
 - MariaDB / MySQL 10.0+
 
 ### 2. Installation
