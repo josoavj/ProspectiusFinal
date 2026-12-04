@@ -23,7 +23,7 @@ CREATE TABLE Account (
     password VARCHAR(255) NOT NULL,
     type_compte ENUM('Administrateur', 'Utilisateur', 'Commercial') NOT NULL,
     date_creation TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    UNIQUE (nom, prenom)
+    is_active TINYINT(1) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Triggers pour Account (Email validation, Password length, etc.)

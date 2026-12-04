@@ -9,6 +9,9 @@ import 'error_handling_service.dart';
 /// Service de pool de connexions MySQL pour support multi-utilisateurs
 /// Gère un pool de connexions réutilisables avec file d'attente
 class ConnectionPoolService {
+  /// Codes MySQL signalant une connexion coupée (et non une requête invalide).
+  static const _brokenConnectionErrors = {2002, 2003, 2006, 2013};
+
   static final ConnectionPoolService _instance =
       ConnectionPoolService._internal();
 
@@ -184,7 +187,8 @@ class ConnectionPoolService {
       return await operation(connection);
     } catch (e) {
       AppLogger.error('Erreur lors de l\'opération sur le pool', e);
-      if (e is mysql.MySqlException) {
+      if (e is mysql.MySqlException &&
+          _brokenConnectionErrors.contains(e.errorNumber)) {
         await discardConnection(connection);
       }
       rethrow;
@@ -255,36 +259,5 @@ class ConnectionPoolService {
     if (_config != null) {
       await initialize(_config!);
     }
-  }
-}
-
-/// Wrapper pour utiliser le pool de manière simple
-class PooledDatabaseOperation {
-  final ConnectionPoolService _pool = ConnectionPoolService();
-
-  /// Exécute une requête SQL dans le pool
-  Future<mysql.Result> query(String sql,
-      [List<dynamic> values = const []]) async {
-    return _pool.execute((connection) async {
-      return await connection.query(sql, values);
-    });
-  }
-
-  /// Exécute une mise à jour SQL dans le pool
-  Future<mysql.Result> update(String sql,
-      [List<dynamic> values = const []]) async {
-    return _pool.execute((connection) async {
-      return await connection.query(sql, values);
-    });
-  }
-
-  /// Obtient une connexion directe du pool (usage avancé)
-  Future<mysql.MySqlConnection> getConnection() async {
-    return _pool.getConnection();
-  }
-
-  /// Libère une connexion dans le pool
-  void releaseConnection(mysql.MySqlConnection connection) {
-    _pool.releaseConnection(connection);
   }
 }

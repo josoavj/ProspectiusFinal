@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'dart:io';
 import '../../utils/app_logger.dart';
 
@@ -161,7 +161,7 @@ class AboutScreen extends StatelessWidget {
             borderRadius: BorderRadius.circular(20),
           ),
           child: Text(
-            'Version v1.2.0 stable',
+            'Version v1.3.0 stable',
             style: TextStyle(
               color: colorScheme.primary,
               fontWeight: FontWeight.bold,
@@ -255,7 +255,7 @@ class AboutScreen extends StatelessWidget {
                       _buildFeatureTile(
                           Icons.verified_user_outlined,
                           'Conformité RGPD',
-                          'Suivi natif du consentement et purge automatique des données.'),
+                          'Suivi du consentement et purge des données supprimées par l’administrateur.'),
                       _buildFeatureTile(Icons.lock_outline, 'Protection BCrypt',
                           'Chiffrement de niveau militaire pour tous les accès utilisateurs.'),
                     ]),
@@ -627,7 +627,7 @@ class AboutScreen extends StatelessWidget {
         ),
         const SizedBox(height: 24),
         Text(
-          '© 2025 APEXNova Labs. Tous droits réservés.',
+          '© 2025-2026 Josoa Vonjiniaina (APEXNova Labs). Tous droits réservés.',
           style: TextStyle(color: colorScheme.outline, fontSize: 12),
         ),
         const SizedBox(height: 4),

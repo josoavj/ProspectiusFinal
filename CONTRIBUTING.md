@@ -1,6 +1,6 @@
 # Faire grandir Prospectius ensemble
 
-Merci de vouloir contribuer à Prospectius ! Ce projet est ouvert à tous ceux qui souhaitent aider les commerciaux à mieux travailler. Que vous soyez développeur, designer ou simple utilisateur avec une bonne idée, votre aide est précieuse.
+Merci de vouloir aider Prospectius ! Prospectius est un logiciel propriétaire (voir [LICENSE](./LICENSE)) : tout le monde peut signaler un bug ou proposer une idée, mais les contributions de code se font uniquement sur invitation.
 
 ---
 
@@ -10,14 +10,15 @@ Merci de vouloir contribuer à Prospectius ! Ce projet est ouvert à tous ceux q
 
 Vous avez trouvé un comportement étrange ou vous avez une idée géniale ? Ouvrez une "Issue" sur GitHub. Expliquez-nous simplement ce que vous avez remarqué ou ce que vous aimeriez voir. Une capture d'écran est toujours la bienvenue !
 
-### 2. Proposer une modification
+### 2. Proposer une modification (sur invitation)
 
-Si vous êtes développeur et que vous voulez mettre la main à la pâte :
+La licence interdit de modifier le code sans autorisation écrite. Si vous souhaitez contribuer, écrivez d'abord à josoavonjiniaina13@gmail.com. Une fois invité :
 
-1. **Forkez** le projet pour avoir votre propre copie.
-2. **Créez une branche** pour votre travail (`feature/ma-super-idee`).
-3. **Développez** vos changements en suivant nos standards de qualité.
-4. **Envoyez une Pull Request** pour que nous puissions discuter de votre ajout.
+1. **Créez une branche** pour votre travail (`feature/ma-super-idee`).
+2. **Développez** vos changements en suivant nos standards de qualité.
+3. **Envoyez une Pull Request** pour que nous puissions discuter de votre ajout.
+
+En proposant une contribution, vous garantissez en être l'auteur et vous acceptez qu'elle soit intégrée et distribuée sous la licence du projet (article 3 du fichier LICENSE).
 
 ---
 
@@ -48,4 +49,4 @@ Si vous êtes perdu dans le code ou si vous ne savez pas par où commencer, n'h�
 Merci de faire partie de l'aventure Prospectius ! 🚀
 
 ---
-*Réalisé avec par APEXNova Labs © 2025*
+Réalisé par APEXNova Labs · © 2025-2026 Josoa Vonjiniaina

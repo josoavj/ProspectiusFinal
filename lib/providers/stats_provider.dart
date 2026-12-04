@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../models/stats.dart';
-import '../services/database_service.dart';
+import '../core/di/service_locator.dart';
+import '../domain/repositories/i_prospect_repository.dart';
 import '../services/error_handling_service.dart';
 import '../utils/app_logger.dart';
 
@@ -16,7 +17,10 @@ class StatsProvider extends ChangeNotifier {
   bool get isLoading => _isLoading;
   String? get error => _error;
 
-  final DatabaseService _databaseService = DatabaseService();
+  final IProspectRepository _repository;
+
+  StatsProvider({IProspectRepository? repository})
+      : _repository = repository ?? sl.prospectRepository;
 
   void _setLoading(bool loading) {
     if (loading) {
@@ -37,12 +41,12 @@ class StatsProvider extends ChangeNotifier {
           'Démarrage du chargement des stats pour user: $userId (Role: $userRole)');
       final results = await Future.wait([
         ErrorHandlingService.executeWithTimeout(
-          () => _databaseService.getProspectStats(userId, userRole),
+          () => _repository.getStats(userId, userRole),
           operationName: 'Chargement des statistiques',
           timeout: const Duration(seconds: 30),
         ),
         ErrorHandlingService.executeWithTimeout(
-          () => _databaseService.getConversionStats(userId, userRole),
+          () => _repository.getConversionStats(userId, userRole),
           operationName: 'Chargement des statistiques de conversion',
           timeout: const Duration(seconds: 30),
         ),
@@ -72,7 +76,7 @@ class StatsProvider extends ChangeNotifier {
 
     try {
       _prospectStats = await ErrorHandlingService.executeWithTimeout(
-        () => _databaseService.getProspectStats(userId, userRole),
+        () => _repository.getStats(userId, userRole),
         operationName: 'Chargement des statistiques',
         timeout: const Duration(seconds: 30),
       );
@@ -96,7 +100,7 @@ class StatsProvider extends ChangeNotifier {
 
     try {
       _conversionStats = await ErrorHandlingService.executeWithTimeout(
-        () => _databaseService.getConversionStats(userId, userRole),
+        () => _repository.getConversionStats(userId, userRole),
         operationName: 'Chargement des statistiques de conversion',
         timeout: const Duration(seconds: 30),
       );

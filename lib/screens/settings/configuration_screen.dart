@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:io';
 import '../../services/mysql_service.dart';
@@ -408,7 +408,7 @@ class _ConfigurationScreenState extends State<ConfigurationScreen> {
               colorScheme: colorScheme,
               children: [
                 _buildSystemInfoItem(
-                    'Version Application', 'v1.2.0 Stable', colorScheme),
+                    'Version Application', 'v1.3.0 Stable', colorScheme),
                 _buildSystemInfoItem(
                     'Moteur de base de données', _dbVersion, colorScheme),
                 _buildSystemInfoItem(
@@ -596,11 +596,16 @@ class _ConfigurationScreenState extends State<ConfigurationScreen> {
               final prospectProvider = context.read<ProspectProvider>();
               final navigator = Navigator.of(context);
 
-              await prospectProvider.purgeOldData(30);
+              final isPurged = await prospectProvider.purgeOldData(30);
 
               if (!context.mounted) return;
               navigator.pop();
-              AppSnackBars.showSuccess(context, 'Purge terminée avec succès');
+              if (isPurged) {
+                AppSnackBars.showSuccess(context, 'Purge terminée avec succès');
+              } else {
+                AppSnackBars.showError(
+                    context, prospectProvider.error ?? 'La purge a échoué.');
+              }
             },
             child: const Text('Purger maintenant',
                 style: TextStyle(color: Colors.red)),

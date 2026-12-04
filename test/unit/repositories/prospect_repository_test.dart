@@ -4,12 +4,26 @@ import 'package:prospectius/data/repositories/prospect_repository_impl.dart';
 import 'package:prospectius/models/prospect.dart';
 import 'package:prospectius/services/mysql_service.dart';
 import 'package:mysql1/mysql1.dart';
+import 'package:prospectius/utils/exception_handler.dart';
 
 class MockMySQLService extends Mock implements MySQLService {}
 
 class MockResults extends Mock implements Result {}
 
 class MockResultRow extends Mock implements ResultRow {}
+
+class MockTransactionContext extends Mock implements TransactionContext {}
+
+/// Exécute le bloc de transaction directement sur le contexte simulé.
+class TransactionalMySQLService extends MockMySQLService {
+  TransactionalMySQLService(this.ctx);
+
+  final TransactionContext ctx;
+
+  @override
+  Future<T?> transaction<T>(Future<T> Function(TransactionContext) block) =>
+      block(ctx);
+}
 
 void main() {
   late ProspectRepositoryImpl repository;
@@ -57,6 +71,37 @@ void main() {
 
       expect(result.length, 1);
       expect(result.first.nom, 'Doe');
+    });
+
+    test('updateProspect rejects a stale version', () async {
+      final ctx = MockTransactionContext();
+      final row = MockResultRow();
+      final versionResult = MockResults();
+      when(() => row['version']).thenReturn(3);
+      when(() => versionResult.isNotEmpty).thenReturn(true);
+      when(() => versionResult.first).thenReturn(row);
+      when(() => ctx.query(any(that: contains('SELECT version')), any()))
+          .thenAnswer((_) async => versionResult);
+      repository = ProspectRepositoryImpl(TransactionalMySQLService(ctx));
+
+      await expectLater(
+        repository.updateProspect(
+          1,
+          {'nomp': 'Doe', 'userId': 1, 'version': 2},
+        ),
+        throwsA(isA<DatabaseException>()
+            .having((e) => e.code, 'code', 'OPTIMISTIC_LOCK_ERROR')),
+      );
+      verifyNever(() => ctx.query(any(that: startsWith('UPDATE')), any()));
+    });
+
+    test('updateProspect requires the author', () async {
+      await expectLater(
+        repository.updateProspect(1, {'nomp': 'Doe'}),
+        throwsA(isA<ValidationException>()
+            .having((e) => e.code, 'code', 'MISSING_AUTHOR')),
+      );
+      verifyZeroInteractions(mockMySQL);
     });
   });
 }

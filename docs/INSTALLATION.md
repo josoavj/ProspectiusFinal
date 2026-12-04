@@ -36,6 +36,18 @@ Une fois le moteur installé, il faut lui donner la structure nécessaire pour a
    mysql -u root -p < Prospectius.sql
    ```
    *(On vous demandera le mot de passe que vous avez choisi à l'étape 1)*.
+3. Créez les comptes MySQL par rôle. Ouvrez `roles.sql`, remplacez les deux `CHANGE_ME` par des mots de passe forts (et `'%'` par le réseau de vos postes, par exemple `'192.168.1.%'`), puis lancez :
+   ```bash
+   mysql -u root -p < roles.sql
+   ```
+   - Le **poste administrateur** se connecte avec `prospectius_admin`.
+   - Les **autres postes** se connectent avec `prospectius_commercial`.
+
+   La création du premier administrateur, la récupération par code et la régénération du code se font depuis un poste connecté avec `prospectius_admin`. Sur un poste commercial, l'application affiche un message de droits insuffisants.
+
+   Lors d'une mise à jour, installez d'abord la nouvelle version sur le poste administrateur : c'est lui qui met à jour la structure de la base.
+
+   `roles.sql` supprime le compte anonyme `''@'localhost'`, qui bloquerait ces comptes. Si la connexion reste refusée (« Access denied »), lancez `mysql_secure_installation` pour supprimer les autres comptes anonymes.
 
 ---
 
@@ -49,8 +61,8 @@ Lors du tout premier lancement, Prospectius vous demandera de "brancher" votre b
 
 - **Hôte** : Saisissez `localhost` (votre ordinateur).
 - **Port** : Laissez `3306` (le port standard).
-- **Utilisateur** : `root`.
-- **Mot de passe** : Celui que vous avez choisi à l'étape 1.
+- **Utilisateur** : `prospectius_admin` sur le poste administrateur, `prospectius_commercial` sur les autres postes.
+- **Mot de passe** : Celui que vous avez choisi pour ce compte à l'étape 2.
 
 **Note :** Prospectius préparera automatiquement votre espace de travail lors de la première connexion. Aucune importation manuelle de base de données n'est nécessaire.
 
@@ -60,7 +72,7 @@ Lors du tout premier lancement, Prospectius vous demandera de "brancher" votre b
 
 Si vous souhaitez modifier Prospectius, voici la marche à suivre :
 
-1. **Préparez vos outils** : Installez le kit de développement **Flutter (3.16+)**.
+1. **Préparez vos outils** : Installez le kit de développement **Flutter (3.47+)**.
 
 2. **Récupérez le code** :
 
@@ -88,7 +100,11 @@ Vérifiez que MariaDB est bien actif. Sur Windows, tapez "Services" dans le menu
 
 ### "Erreur d'identifiants"
 
-Assurez-vous que l'utilisateur est bien `root` et que le mot de passe correspond à celui saisi lors de l'installation du moteur de base de données.
+Assurez-vous que l'utilisateur est bien `prospectius_admin` ou `prospectius_commercial` et que le mot de passe correspond à celui saisi dans `roles.sql`.
+
+### "Votre compte MySQL n'a pas les droits pour cette action"
+
+Ce poste utilise le compte `prospectius_commercial`. Les actions d'administration (rôles, désactivation de comptes, sauvegarde, purge) se font depuis le poste administrateur.
 
 ---
 

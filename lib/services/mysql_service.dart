@@ -98,6 +98,23 @@ class MySQLService {
     return _connection!;
   }
 
+  /// Exécute [block] dans une transaction (commit, ou rollback en cas
+  /// d'erreur), sur une connexion du pool quand il est disponible.
+  Future<T?> transaction<T>(
+    Future<T> Function(mysql.TransactionContext) block,
+  ) async {
+    try {
+      if (_usePool && _pool.isInitialized) {
+        return await _pool
+            .execute((connection) => connection.transaction(block));
+      }
+      return await getConnection().transaction(block);
+    } on mysql.MySqlException catch (e, stackTrace) {
+      if (!_isPrivilegeError(e)) rethrow;
+      throw _permissionDenied(e, stackTrace);
+    }
+  }
+
   Future<void> _connectInternal(
     MySQLConfig config, {
     bool runMigrations = true,
@@ -108,6 +125,7 @@ class MySQLService {
     if (_pool.isInitialized) {
       await _pool.closeAll();
     }
+    _usePool = false;
     final previousConnection = _connection;
     _connection = null;
     _isConnected = false;
@@ -126,21 +144,23 @@ class MySQLService {
     _isConnected = true;
 
     if (runMigrations) {
-      final schemaService = SchemaInitializationService(_connection!);
-      await schemaService.initializeSchema();
-
       _migrationService = MigrationService(_connection!);
+      try {
+        await SchemaInitializationService(_connection!).initializeSchema();
+        await _migrationService!.runPendingMigrations();
+      } catch (e) {
+        if (e is! mysql.MySqlException || !_isPrivilegeError(e)) {
+          AppLogger.error('Erreur lors de l\'initialisation du schéma', e);
+          await disconnect();
+          rethrow;
+        }
+        // Poste commercial : le schéma est maintenu par le compte MySQL admin.
+        AppLogger.warning(
+            'Compte MySQL sans droits de schéma, migrations ignorées');
+      }
 
       if (persistConfig) {
         await saveConfig(config);
-      }
-
-      try {
-        await _migrationService!.runPendingMigrations();
-      } catch (e) {
-        AppLogger.error('Erreur lors de l\'exécution des migrations', e);
-        await disconnect();
-        rethrow;
       }
     }
 
@@ -161,6 +181,7 @@ class MySQLService {
       await ongoing;
       return;
     }
+    final hadPool = _pool.isInitialized;
     final operation = _connectInternal(
       _config,
       runMigrations: false,
@@ -176,10 +197,10 @@ class MySQLService {
       }
     }
 
-    if (_pool.isInitialized) {
+    if (hadPool) {
       try {
-        await _pool.reset();
-        _usePool = true;
+        await _pool.initialize(_config);
+        _usePool = _pool.isInitialized;
       } catch (e) {
         _usePool = false;
         AppLogger.warning('Pool non reinitialise: $e');
@@ -290,7 +311,7 @@ class MySQLService {
     int retryCount = 0;
     const maxRetries = 3;
 
-    while (retryCount < maxRetries) {
+    while (true) {
       try {
         if (_connection == null || !_isConnected) {
           AppLogger.warning('Tentative de reconnexion automatique...');
@@ -314,6 +335,9 @@ class MySQLService {
             'Échec de la requête (tentative $retryCount/$maxRetries): $e');
         LoggingService()
             .logError('Erreur SQL (tentative $retryCount): $e', stackTrace);
+        if (e is mysql.MySqlException && _isPrivilegeError(e)) {
+          throw _permissionDenied(e, stackTrace);
+        }
         final canRetry = _isReadOnly(sql) && _isConnectionFailure(e);
         if (!canRetry) {
           throw DatabaseException(
@@ -336,8 +360,22 @@ class MySQLService {
         await Future.delayed(Duration(milliseconds: 500 * retryCount));
       }
     }
-    throw Exception('Erreur fatale de connexion');
   }
+
+  /// 1044 : base refusée, 1142 : table refusée, 1143 : colonne refusée.
+  bool _isPrivilegeError(mysql.MySqlException e) =>
+      const {1044, 1142, 1143}.contains(e.errorNumber);
+
+  DatabaseException _permissionDenied(
+    mysql.MySqlException e,
+    StackTrace stackTrace,
+  ) =>
+      DatabaseException(
+        message: 'Votre compte MySQL n\'a pas les droits pour cette action.',
+        code: 'DB_PERMISSION_DENIED',
+        originalException: e,
+        stackTrace: stackTrace,
+      );
 
   bool _isReadOnly(String sql) {
     final normalized = sql.trimLeft().toLowerCase();

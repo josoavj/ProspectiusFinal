@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../models/account.dart';
 import '../../providers/auth_provider.dart';
@@ -40,9 +40,11 @@ class _UsersManagementScreenState extends State<UsersManagementScreen> {
     if (!mounted || action == null) return;
 
     final password = await _askForAdminPassword(
-      action.delete ? 'Confirmer la suppression' : 'Confirmer la modification',
       action.delete
-          ? 'Saisissez votre mot de passe pour supprimer définitivement ce compte.'
+          ? 'Confirmer la désactivation'
+          : 'Confirmer la modification',
+      action.delete
+          ? 'Saisissez votre mot de passe pour désactiver ce compte.'
           : 'Saisissez votre mot de passe pour appliquer le nouveau rôle.',
     );
     if (!mounted || password == null) return;
@@ -56,7 +58,7 @@ class _UsersManagementScreenState extends State<UsersManagementScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
             content:
-                Text(action.delete ? 'Compte supprimé.' : 'Rôle mis à jour.')),
+                Text(action.delete ? 'Compte désactivé.' : 'Rôle mis à jour.')),
       );
     } else if (auth.error != null) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -167,7 +169,7 @@ class _UsersManagementScreenState extends State<UsersManagementScreen> {
           SizedBox(width: 12),
           Expanded(
             child: Text(
-              'Touchez un compte pour modifier son rôle ou le supprimer. '
+              'Touchez un compte pour modifier son rôle ou le désactiver. '
               'Chaque action exige le mot de passe administrateur. '
               'Il doit toujours rester au moins un administrateur et la base accepte au maximum trois administrateurs.',
               style: TextStyle(height: 1.4),
@@ -253,7 +255,7 @@ class _UserActionDialogState extends State<_UserActionDialog> {
               ? () => Navigator.pop(context, const _UserAction(delete: true))
               : null,
           style: TextButton.styleFrom(foregroundColor: colors.error),
-          child: const Text('Supprimer le compte'),
+          child: const Text('Désactiver le compte'),
         ),
         TextButton(
           onPressed: widget.isCurrentUser || _role == widget.user.typeCompte

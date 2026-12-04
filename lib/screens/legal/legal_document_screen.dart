@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../core/theme/app_colors.dart';
 
@@ -40,7 +40,7 @@ class LegalDocumentScreen extends StatelessWidget {
   List<Widget> _termsSections(BuildContext context) => [
         _Header(
           title: 'Conditions d’utilisation de Prospectius',
-          subtitle: 'Version 1.0 — dernière mise à jour : 29 octobre 2026',
+          subtitle: 'Version 1.0 — dernière mise à jour : 4 décembre 2026',
         ),
         _Section(
           title: '1. Éditeur et objet',
@@ -82,6 +82,7 @@ class LegalDocumentScreen extends StatelessWidget {
           paragraphs: [
             'L’utilisateur conserve ses droits sur les contenus qu’il saisit et garantit qu’il dispose des autorisations nécessaires. Prospectius est conçu pour enregistrer ces contenus dans la base de données configurée par l’utilisateur, généralement installée localement ou sur l’infrastructure de son organisation. L’organisation GitHub du projet n’en reçoit pas une copie en ligne par défaut.',
             'Le logiciel, son interface, sa marque, sa documentation et ses éléments graphiques sont protégés par les droits applicables. Toute reproduction, extraction, modification, ingénierie inverse ou exploitation non autorisée est interdite, sauf disposition impérative contraire.',
+            'Ces droits appartiennent à Josoa Vonjiniaina. Leur usage est encadré par la licence propriétaire de Prospectius (fichier LICENSE) : l’utilisation interne des versions officielles est gratuite ; la modification, la redistribution et l’exploitation commerciale demandent une autorisation écrite.',
           ],
         ),
         _Section(
@@ -113,7 +114,7 @@ class LegalDocumentScreen extends StatelessWidget {
   List<Widget> _privacySections(BuildContext context) => [
         _Header(
           title: 'Politique de confidentialité de Prospectius',
-          subtitle: 'Version 1.0 — dernière mise à jour : 29 octobre 2026',
+          subtitle: 'Version 1.0 — dernière mise à jour : 4 décembre 2026',
         ),
         _Section(
           title: '1. Responsable et périmètre',
@@ -126,7 +127,7 @@ class LegalDocumentScreen extends StatelessWidget {
           title: '2. Données collectées',
           paragraphs: [
             'Compte : nom, prénom, adresse e-mail, nom d’utilisateur, type de compte, mot de passe sous forme protégée et date de création.',
-            'Activité : prospects, coordonnées professionnelles ou personnelles saisies par l’utilisateur, notes, tâches, interactions, historique, documents, champs personnalisés, journaux d’audit et paramètres de l’application.',
+            'Activité : prospects, coordonnées professionnelles ou personnelles saisies par l’utilisateur, notes, tâches, interactions, historique, documents, champs personnalisés et paramètres de l’application.',
             'Configuration technique : paramètres de connexion à la base de données choisie, journaux techniques et informations nécessaires au diagnostic et à la sécurité. MariaDB est recommandée ; MySQL peut être utilisé selon la compatibilité de l’installation. Les mots de passe de base de données sont stockés dans le stockage sécurisé prévu par la plateforme lorsqu’il est disponible.',
             'L’application ne demande pas volontairement de données sensibles. N’en saisissez pas, sauf nécessité légale et garanties documentées. Les données de prospects appartiennent à l’organisation qui les collecte et doivent être traitées selon ses propres obligations.',
           ],
@@ -152,6 +153,7 @@ class LegalDocumentScreen extends StatelessWidget {
           title: '5. Durées de conservation',
           paragraphs: [
             'Les données du compte et de l’espace de travail restent dans la base locale ou l’infrastructure choisie par l’utilisateur pendant la durée d’utilisation. Leur suppression relève de l’utilisateur ou de l’organisation qui administre cette base, sous réserve des sauvegardes et obligations légales.',
+            'Un compte retiré par l’administrateur est désactivé : il ne peut plus se connecter, mais ses nom, prénom et e-mail restent liés à l’historique des actions. Leur effacement complet se demande à josoavonjiniaina13@gmail.com.',
             'Les journaux de sécurité et preuves d’opérations sont conservés pendant la durée nécessaire à la prévention des abus et à la défense en justice. Les durées exactes doivent être fixées dans la politique interne de l’organisation selon ses obligations locales.',
             'Les données de prospects doivent être supprimées par l’organisation dès qu’elles ne sont plus nécessaires à la finalité pour laquelle elles ont été collectées.',
           ],

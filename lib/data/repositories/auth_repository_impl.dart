@@ -20,32 +20,36 @@ class AuthRepositoryImpl implements IAuthRepository {
 
   @override
   Future<String> createFirstAdmin(Map<String, String> data) async {
-    final hasExistingAccounts = await hasAccounts();
-    if (hasExistingAccounts) {
-      throw AuthException(
-        message: 'Un administrateur existe déjà pour cette base de données.',
-        code: 'ADMIN_ALREADY_INITIALIZED',
-      );
-    }
-
     final passwordHash = BCrypt.hashpw(data['password']!, BCrypt.gensalt());
     final recoveryCode = _generateRecoveryCode();
     final recoveryHash = BCrypt.hashpw(recoveryCode, BCrypt.gensalt());
-    await _mysqlService.query(
-      SqlQueries.insertAccount,
-      [
-        data['nom'],
-        data['prenom'],
-        data['email'],
-        data['username'],
-        passwordHash,
-        'Administrateur',
-      ],
-    );
-    await _mysqlService.query(
-      'INSERT INTO AdminRecovery (email, code_hash) VALUES (?, ?)',
-      [data['email'], recoveryHash],
-    );
+
+    await _mysqlService.transaction((ctx) async {
+      // FOR UPDATE bloque une seconde création simultanée jusqu'au commit.
+      final existing =
+          await ctx.query('SELECT COUNT(*) AS total FROM Account FOR UPDATE');
+      if ((existing.first['total'] as num).toInt() != 0) {
+        throw AuthException(
+          message: 'Un administrateur existe déjà pour cette base de données.',
+          code: 'ADMIN_ALREADY_INITIALIZED',
+        );
+      }
+      await ctx.query(
+        SqlQueries.insertAccount,
+        [
+          data['nom'],
+          data['prenom'],
+          data['email'],
+          data['username'],
+          passwordHash,
+          'Administrateur',
+        ],
+      );
+      await ctx.query(
+        'INSERT INTO AdminRecovery (email, code_hash) VALUES (?, ?)',
+        [data['email'], recoveryHash],
+      );
+    });
     return recoveryCode;
   }
 
@@ -65,18 +69,15 @@ class AuthRepositoryImpl implements IAuthRepository {
       [username],
     );
 
-    if (results.isEmpty) {
+    if (results.isEmpty ||
+        !BCrypt.checkpw(password, results.first['password'] as String)) {
       throw AuthException(
-          message: 'Utilisateur non trouvé', code: 'USER_NOT_FOUND');
+        message: 'Identifiant ou mot de passe incorrect.',
+        code: 'INVALID_CREDENTIALS',
+      );
     }
 
     final row = results.first;
-    final hashedPassword = row['password'] as String;
-
-    if (!BCrypt.checkpw(password, hashedPassword)) {
-      throw AuthException(
-          message: 'Mot de passe incorrect', code: 'INVALID_PASSWORD');
-    }
 
     return Account.fromJson(row.toColumnMap());
   }
@@ -100,8 +101,9 @@ class AuthRepositoryImpl implements IAuthRepository {
 
   @override
   Future<List<Account>> getAllAccounts() async {
-    final results =
-        await _mysqlService.query('SELECT * FROM Account ORDER BY nom, prenom');
+    final results = await _mysqlService.query(
+      'SELECT * FROM Account WHERE is_active = 1 ORDER BY nom, prenom',
+    );
     return results.map((row) => Account.fromJson(row.toColumnMap())).toList();
   }
 
@@ -150,7 +152,7 @@ class AuthRepositoryImpl implements IAuthRepository {
   @override
   Future<void> deleteAccount(int accountId) async {
     final target = await _mysqlService.query(
-      'SELECT type_compte FROM Account WHERE id_compte = ?',
+      'SELECT type_compte FROM Account WHERE id_compte = ? AND is_active = 1',
       [accountId],
     );
     if (target.isEmpty) {
@@ -169,9 +171,12 @@ class AuthRepositoryImpl implements IAuthRepository {
         );
       }
     }
+    // Désactivation plutôt que suppression : l'historique (StatusHistory,
+    // TransferHistory) référence le compte. Rétrograder garde les compteurs
+    // d'administrateurs des triggers justes.
     await _mysqlService.query(
-      'DELETE FROM Account WHERE id_compte = ?',
-      [accountId],
+      'UPDATE Account SET is_active = 0, type_compte = ? WHERE id_compte = ?',
+      ['Utilisateur', accountId],
     );
   }
 
@@ -190,29 +195,33 @@ class AuthRepositoryImpl implements IAuthRepository {
     String recoveryCode,
     String newPassword,
   ) async {
-    final results = await _mysqlService.query(
-      'SELECT a.*, r.code_hash FROM Account a JOIN AdminRecovery r ON r.email = a.email WHERE a.email = ? AND a.type_compte = ? AND r.used_at IS NULL',
-      [email, 'Administrateur'],
-    );
-    if (results.isEmpty ||
-        !BCrypt.checkpw(recoveryCode, results.first['code_hash'] as String)) {
-      throw AuthException(
-        message: 'Adresse e-mail ou code de récupération incorrect.',
-        code: 'INVALID_RECOVERY',
-      );
-    }
-
-    final userId = results.first['id_compte'];
     final passwordHash = BCrypt.hashpw(newPassword, BCrypt.gensalt());
-    await _mysqlService.query(
-      'UPDATE Account SET password = ? WHERE id_compte = ?',
-      [passwordHash, userId],
-    );
-    await _mysqlService.query(
-      'UPDATE AdminRecovery SET used_at = NOW() WHERE email = ?',
-      [email],
-    );
-    return Account.fromJson(results.first.toColumnMap());
+
+    final account = await _mysqlService.transaction((ctx) async {
+      // FOR UPDATE : un même code envoyé par deux postes ne sert qu'une fois.
+      final results = await ctx.query(
+        'SELECT a.*, r.code_hash FROM Account a JOIN AdminRecovery r ON r.email = a.email WHERE a.email = ? AND a.type_compte = ? AND r.used_at IS NULL FOR UPDATE',
+        [email, 'Administrateur'],
+      );
+      if (results.isEmpty ||
+          !BCrypt.checkpw(recoveryCode, results.first['code_hash'] as String)) {
+        throw AuthException(
+          message: 'Adresse e-mail ou code de récupération incorrect.',
+          code: 'INVALID_RECOVERY',
+        );
+      }
+
+      await ctx.query(
+        'UPDATE Account SET password = ? WHERE id_compte = ?',
+        [passwordHash, results.first['id_compte']],
+      );
+      await ctx.query(
+        'UPDATE AdminRecovery SET used_at = NOW() WHERE email = ?',
+        [email],
+      );
+      return Account.fromJson(results.first.toColumnMap());
+    });
+    return account!;
   }
 
   @override

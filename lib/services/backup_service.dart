@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:intl/intl.dart';
 import 'package:path_provider/path_provider.dart';
 import 'mysql_service.dart';
@@ -64,11 +65,8 @@ class BackupService {
           for (var row in dataResult) {
             final columns =
                 row.toColumnMap().keys.map((k) => '`$k`').join(', ');
-            final values = row.toColumnMap().values.map((v) {
-              if (v == null) return 'NULL';
-              if (v is num || v is bool) return v.toString();
-              return "'${v.toString().replaceAll("'", "''")}'";
-            }).join(', ');
+            final values =
+                row.toColumnMap().values.map(toSqlLiteral).join(', ');
 
             buffer.writeln('INSERT INTO `$table` ($columns) VALUES ($values);');
           }
@@ -88,4 +86,18 @@ class BackupService {
       return null;
     }
   }
+}
+
+final _sqlDateFormat = DateFormat('yyyy-MM-dd HH:mm:ss');
+
+/// Formate une valeur lue par mysql1 en littéral SQL restaurable.
+@visibleForTesting
+String toSqlLiteral(Object? value) {
+  if (value == null) return 'NULL';
+  if (value is num || value is bool) return value.toString();
+  // mysql1 renvoie les dates en UTC ; MySQL refuse le suffixe "Z".
+  if (value is DateTime) return "'${_sqlDateFormat.format(value.toUtc())}'";
+  final escaped =
+      value.toString().replaceAll(r'\', r'\\').replaceAll("'", "''");
+  return "'$escaped'";
 }

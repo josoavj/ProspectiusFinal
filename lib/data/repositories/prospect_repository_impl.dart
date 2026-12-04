@@ -4,48 +4,28 @@ import '../../models/interaction.dart';
 import '../../models/stats.dart';
 import '../../models/status_history.dart';
 import '../../services/mysql_service.dart';
-import '../../services/cache_service.dart';
 import '../../core/constants/sql_queries.dart';
 import '../../utils/exception_handler.dart';
 
 class ProspectRepositoryImpl implements IProspectRepository {
   final MySQLService _mysqlService;
-  final CacheService _cache = CacheService();
 
   ProspectRepositoryImpl(this._mysqlService);
 
   @override
   Future<List<Prospect>> getProspects(int userId, String userRole,
       {int limit = 20, int offset = 0}) async {
-    // Tentative de récupération depuis le cache si on est sur la première page
-    if (offset == 0) {
-      final cached = _cache.getProspects(userId);
-      // On n'utilise le cache que pour les non-admins car le cache est par userId
-      // Pour les admins qui voient tout, le cache pourrait être incohérent si partagé
-      if (userRole != 'Administrateur' && cached != null) return cached;
-    }
-
     final results = await _mysqlService.query(
       SqlQueries.selectProspectsByUserId,
       [userId, userRole, limit, offset],
     );
 
-    final prospects =
-        results.map((row) => Prospect.fromJson(row.toColumnMap())).toList();
-
-    // Mise en cache si c'est la première page et pas admin
-    if (offset == 0 && userRole != 'Administrateur') {
-      _cache.setProspects(userId, prospects);
-    }
-
-    return prospects;
+    return results.map((row) => Prospect.fromJson(row.toColumnMap())).toList();
   }
 
   @override
   Future<void> createProspect(Map<String, dynamic> data) async {
-    final connection = _mysqlService.getConnection();
-
-    await connection.transaction((ctx) async {
+    await _mysqlService.transaction((ctx) async {
       final result = await ctx.query(
         SqlQueries.insertProspect,
         [
@@ -77,8 +57,6 @@ class ProspectRepositoryImpl implements IProspectRepository {
         );
       }
     });
-
-    _cache.invalidate(data['userId'] as int);
   }
 
   @override
@@ -116,8 +94,15 @@ class ProspectRepositoryImpl implements IProspectRepository {
 
     if (updates.isEmpty) return;
 
-    final connection = _mysqlService.getConnection();
-    await connection.transaction((ctx) async {
+    final changedBy = data['userId'] as int?;
+    if (changedBy == null) {
+      throw ValidationException(
+        message: 'Auteur de la modification manquant.',
+        code: 'MISSING_AUTHOR',
+      );
+    }
+
+    await _mysqlService.transaction((ctx) async {
       // 1. Vérification de la version pour le verrouillage optimiste
       if (data.containsKey('version')) {
         final checkVersion = await ctx.query(
@@ -144,7 +129,6 @@ class ProspectRepositoryImpl implements IProspectRepository {
           final oldStatus = current.first['status'] as String;
           final newStatus = data['status'] as String;
           if (oldStatus != newStatus) {
-            int changedBy = data['userId'] ?? 1;
             await ctx.query(SqlQueries.insertStatusHistory,
                 [id, oldStatus, newStatus, changedBy]);
           }
@@ -164,8 +148,6 @@ class ProspectRepositoryImpl implements IProspectRepository {
                 'Impossible de mettre à jour le prospect: il a peut-être été supprimé.');
       }
     });
-
-    _cache.clearAll();
   }
 
   @override
@@ -178,8 +160,7 @@ class ProspectRepositoryImpl implements IProspectRepository {
 
   @override
   Future<void> updateStatus(int id, String newStatus, int changedBy) async {
-    final connection = _mysqlService.getConnection();
-    await connection.transaction((ctx) async {
+    await _mysqlService.transaction((ctx) async {
       // 1. Récupérer l'ancien statut et la version
       final current = await ctx.query(
         'SELECT status, version FROM Prospect WHERE id_prospect = ?',
@@ -203,13 +184,11 @@ class ProspectRepositoryImpl implements IProspectRepository {
         [id, oldStatus, newStatus, changedBy],
       );
     });
-    _cache.clearAll();
   }
 
   @override
   Future<void> deleteProspect(int id) async {
     await _mysqlService.query(SqlQueries.softDeleteProspect, [id]);
-    _cache.clearAll();
   }
 
   @override
@@ -228,9 +207,7 @@ class ProspectRepositoryImpl implements IProspectRepository {
   Future<void> createInteraction(Map<String, dynamic> data) async {
     // Utilisation d'une transaction pour garantir l'atomicité
     // (L'insertion de l'interaction et la mise à jour du statut)
-    final connection = _mysqlService.getConnection();
-
-    await connection.transaction((ctx) async {
+    await _mysqlService.transaction((ctx) async {
       // 1. Insérer l'interaction
       await ctx.query(
         SqlQueries.insertInteraction,
@@ -273,8 +250,6 @@ class ProspectRepositoryImpl implements IProspectRepository {
         }
       }
     });
-
-    _cache.clearAll();
   }
 
   @override

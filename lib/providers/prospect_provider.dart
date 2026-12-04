@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../models/prospect.dart';
 import '../models/interaction.dart';
 import '../models/status_history.dart';
@@ -199,11 +199,15 @@ class ProspectProvider extends ChangeNotifier {
     }
   }
 
-  Future<void> purgeOldData(int days) async {
+  Future<bool> purgeOldData(int days) async {
     try {
       await _repository.purgeDeletedProspects(days);
+      return true;
     } catch (e) {
       AppLogger.error('Erreur lors de la purge: $e');
+      _error = _formatError(e);
+      notifyListeners();
+      return false;
     }
   }
 

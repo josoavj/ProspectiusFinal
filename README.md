@@ -9,12 +9,11 @@
 </p>
 
 <p align="center">
-  
-  <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-blue?style=for-the-badge" alt="Desktop Platforms">
-  <img src="https://img.shields.io/badge/version-1.2.0-blue" alt="Version">
-  <img src="https://img.shields.io/badge/flutter-%3E%3D3.16.0-blue" alt="Flutter">
+  <img src="https://img.shields.io/badge/version-1.3.0-blue" alt="Version">
+  <img src="https://img.shields.io/badge/flutter-%3E%3D3.47-blue" alt="Flutter">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux-blue" alt="Platform">
   <img src="https://img.shields.io/badge/security-RGPD--ready-green" alt="Security">
+  <img src="https://img.shields.io/badge/licence-propri%C3%A9taire-red" alt="Licence propriétaire">
 </p>
 
 ## Votre partenaire de croissance
@@ -27,7 +26,7 @@ Prospectius transforme la gestion de vos prospects en une expérience fluide et 
 *   **Souveraineté des données** : Vos informations restent sur VOTRE base MySQL. Aucun stockage cloud tiers.
 *   **Protection bancaire** : Mots de passe hachés avec BCrypt et stockage sécurisé des identifiants.
 *   **Sauvegardes SQL** : Exportez l'intégralité de vos données (Structure + Données) en un clic pour une tranquillité totale.
-*   **Prêt pour le RGPD** : Suivi assisté du consentement et purge automatique des données anciennes.
+*   **Outils RGPD** : Date et source du consentement sur chaque fiche, et purge par l’administrateur des prospects supprimés depuis plus de 30 jours.
 
 ### Pilotage Visuel & Productivité
 *   **Pipeline Kanban** : Gérez votre flux de vente par simple glisser-déposer entre les statuts (Intéressé, Négociation, Converti, Perdu).
@@ -55,9 +54,9 @@ Prospectius transforme la gestion de vos prospects en une expérience fluide et 
 2.  **Logiciel** : Téléchargez et lancez `Prospectius_Setup.exe` (Windows) ou l'exécutable Linux.
 3.  **Connexion** : Saisissez vos accès lors du premier lancement. L'application prépare la base de données automatiquement.
 
-### Développeurs (Open Source)
+### Développeurs
 
-Consultez notre [Guide de Démarrage Rapide](./docs/QUICKSTART.md) pour configurer votre environnement Flutter et contribuer au projet.
+Le code est consultable, mais sa modification et sa redistribution demandent une autorisation écrite (voir [Licence](#licence)). Les développeurs autorisés trouveront dans le [Guide de Démarrage Rapide](./docs/QUICKSTART.md) la configuration de leur environnement Flutter.
 
 ---
 
@@ -67,9 +66,14 @@ Consultez notre [Guide de Démarrage Rapide](./docs/QUICKSTART.md) pour configur
 - [Guide d'Installation détaillé](./docs/INSTALLATION.md)
 - [Journal des Modifications (Changelog)](./CHANGELOG.md)
 
+## Licence
+
+Prospectius est un logiciel propriétaire : © 2025-2026 Josoa Vonjiniaina (APEXNova Labs), tous droits réservés.
+Vous pouvez consulter le code et utiliser gratuitement les versions officielles pour vos besoins internes. La modification, la redistribution et toute exploitation commerciale sont interdites sans autorisation écrite. Voir le fichier [LICENSE](./LICENSE).
+
 ## Équipe & Support
 
 - **Développement & Architecture** : [josoavj](https://github.com/josoavj) (FullStack Developer)
 
 ---
-*Réalisé avec passion par APEXNova Labs © 2025*
+*Réalisé avec passion par APEXNova Labs · © 2025-2026 Josoa Vonjiniaina*
