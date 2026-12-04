@@ -2,7 +2,13 @@
 
 Toutes les modifications notables de ce projet seront documentées dans ce fichier.
 
-## [Non publiée] - 2026-10-30
+## [1.3.0] - 2026-10-30
+
+### Modifié
+
+- Passage à une licence propriétaire : code consultable, usage interne gratuit des versions officielles, modification, redistribution et exploitation commerciale interdites sans autorisation écrite (`LICENSE`).
+- Retrait des mentions « open source » et mise à jour du site (licence, comptes MySQL par rôle, désactivation des comptes) (`presentation/`).
+- Les transactions passent par une connexion du pool via `MySQLService.transaction` (`lib/services/mysql_service.dart`).
 
 ### Sécurité
 
@@ -22,6 +28,7 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 - La purge signale ses échecs au lieu d'afficher un faux succès (`lib/screens/settings/configuration_screen.dart`).
 - Le premier administrateur et son code de récupération sont créés dans une seule transaction (`lib/data/repositories/auth_repository_impl.dart`).
 - Les erreurs qui ne sont pas des `Exception` affichent un message au lieu de faire planter la gestion d'erreur (`lib/utils/exception_handler.dart`).
+- La migration retrouve le vrai nom de l'index `UNIQUE (nom, prenom)` avant de le supprimer (`lib/services/migration_service.dart`).
 
 ### Supprimé
 
