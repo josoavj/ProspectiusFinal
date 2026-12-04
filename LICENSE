@@ -1,0 +1,78 @@
+LICENCE PROPRIÉTAIRE PROSPECTIUS
+
+Copyright © 2025-2026 Josoa Vonjiniaina (APEXNova Labs). Tous droits réservés.
+
+Le logiciel Prospectius, son code source, son code compilé, son interface,
+sa documentation, sa marque et ses éléments graphiques (ensemble, le
+« Logiciel ») sont la propriété exclusive de Josoa Vonjiniaina (le
+« Titulaire »). Le Logiciel est concédé sous licence, il n'est pas vendu.
+
+1. Droits accordés
+
+Sous réserve du respect de la présente licence, le Titulaire vous accorde
+un droit personnel, non exclusif, non transférable, gratuit et révocable de :
+
+  a) consulter le code source publié par le Titulaire ;
+  b) installer et utiliser les versions officielles du Logiciel publiées par
+     le Titulaire, pour vos besoins internes ou ceux de votre organisation.
+
+2. Interdictions
+
+Sauf autorisation écrite et préalable du Titulaire, il est interdit de :
+
+  a) modifier, adapter, traduire ou corriger le Logiciel, ou créer une œuvre
+     dérivée de tout ou partie du Logiciel ;
+  b) copier, publier, distribuer ou redistribuer le Logiciel, modifié ou non,
+     au-delà de ce qu'exige son installation au titre de l'article 1 ;
+  c) vendre, louer, sous-licencier ou céder le Logiciel, ou l'exploiter
+     commercialement de quelque manière que ce soit, y compris en le
+     proposant comme service, en l'intégrant à une offre payante ou en
+     facturant son installation ou son hébergement ;
+  d) supprimer ou modifier les mentions de droits d'auteur, de marque ou de
+     licence ;
+  e) contourner les mesures techniques de protection du Logiciel.
+
+Ces interdictions s'appliquent dans la mesure permise par la loi applicable.
+
+3. Contributions
+
+Toute contribution (code, documentation, traduction, ressource graphique)
+proposée au Titulaire n'est intégrée qu'avec son accord. En proposant une
+contribution, vous garantissez en être l'auteur et vous concédez au
+Titulaire, à titre gratuit, pour la durée légale des droits et pour le monde
+entier, le droit de l'utiliser, de la modifier et de la distribuer sous la
+licence de son choix.
+
+4. Composants tiers
+
+Le Logiciel utilise des composants tiers (notamment Flutter et des paquets
+Dart) qui restent soumis à leurs propres licences. Ces licences sont
+consultables dans l'application et dans les fichiers de licence de chaque
+composant. La présente licence ne restreint pas les droits qu'elles
+accordent sur ces composants.
+
+5. Absence de garantie
+
+Le Logiciel est fourni « en l'état », sans garantie d'aucune sorte, expresse
+ou implicite, notamment d'adéquation à un usage particulier ou d'absence
+d'erreurs. Dans la mesure permise par la loi, le Titulaire ne peut être tenu
+responsable des dommages résultant de l'utilisation ou de l'impossibilité
+d'utiliser le Logiciel, y compris la perte de données. Vous êtes responsable
+de vos sauvegardes.
+
+6. Résiliation
+
+Toute violation de la présente licence met fin automatiquement aux droits
+accordés à l'article 1. Vous devez alors cesser d'utiliser le Logiciel et
+en supprimer toutes les copies.
+
+7. Droit applicable
+
+La présente licence est régie par le droit de la République de Madagascar,
+sous réserve des règles impératives du pays de l'utilisateur. Les parties
+recherchent d'abord une solution amiable.
+
+8. Contact
+
+Pour toute demande d'autorisation (modification, distribution, usage
+commercial) : josoavonjiniaina13@gmail.com
