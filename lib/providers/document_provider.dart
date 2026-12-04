@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../models/document.dart';
 import '../domain/repositories/i_document_repository.dart';
 import '../utils/exception_handler.dart';
@@ -25,7 +25,7 @@ class DocumentProvider extends ChangeNotifier {
       _documents = await _repository.getDocumentsByProspect(prospectId);
       _error = null;
     } catch (e) {
-      _error = ExceptionHandler.getErrorMessage(e as Exception);
+      _error = ExceptionHandler.getErrorMessage(e);
     } finally {
       _isLoading = false;
       notifyListeners();
@@ -38,7 +38,7 @@ class DocumentProvider extends ChangeNotifier {
       await loadDocuments(document.idProspect);
       return true;
     } catch (e) {
-      _error = ExceptionHandler.getErrorMessage(e as Exception);
+      _error = ExceptionHandler.getErrorMessage(e);
       return false;
     }
   }
@@ -49,7 +49,7 @@ class DocumentProvider extends ChangeNotifier {
       await loadDocuments(prospectId);
       return true;
     } catch (e) {
-      _error = ExceptionHandler.getErrorMessage(e as Exception);
+      _error = ExceptionHandler.getErrorMessage(e);
       return false;
     }
   }
