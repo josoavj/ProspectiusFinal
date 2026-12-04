@@ -52,6 +52,9 @@ jobs:
           VERSION_INPUT: ${{ inputs.version || github.ref_name }}
         run: |
           $version = $env:VERSION_INPUT -replace '^v', ''
+          # Inno Setup ne lit un .txt en UTF-8 (accents) qu'avec un BOM.
+          $license = Get-Content -Path "LICENSE" -Raw -Encoding UTF8
+          [IO.File]::WriteAllText("$PWD\LICENSE.txt", $license, (New-Object Text.UTF8Encoding $true))
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           & $iscc "/DAppVersion=$version" "/DOutputBaseFilename=Prospectius_Setup_v$version" "scripts\windows_installer\prospectius_setup.iss"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -65,6 +68,7 @@ jobs:
           # Inclure les scripts SQL nécessaires à l'installation
           New-Item -ItemType Directory -Force -Path "release\Database" | Out-Null
           Copy-Item -Path "scripts\Database\*" -Destination "release\Database\" -Recurse
+          Copy-Item -Path "LICENSE.txt" -Destination "release\LICENSE.txt"
           # Créer une archive ZIP
           Compress-Archive -Path "release\*" -DestinationPath "prospectius-windows-x64.zip"
       
