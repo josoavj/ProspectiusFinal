@@ -108,6 +108,7 @@ class MySQLService {
     if (_pool.isInitialized) {
       await _pool.closeAll();
     }
+    _usePool = false;
     final previousConnection = _connection;
     _connection = null;
     _isConnected = false;
@@ -126,21 +127,23 @@ class MySQLService {
     _isConnected = true;
 
     if (runMigrations) {
-      final schemaService = SchemaInitializationService(_connection!);
-      await schemaService.initializeSchema();
-
       _migrationService = MigrationService(_connection!);
+      try {
+        await SchemaInitializationService(_connection!).initializeSchema();
+        await _migrationService!.runPendingMigrations();
+      } catch (e) {
+        if (e is! mysql.MySqlException || !_isPrivilegeError(e)) {
+          AppLogger.error('Erreur lors de l\'initialisation du schéma', e);
+          await disconnect();
+          rethrow;
+        }
+        // Poste commercial : le schéma est maintenu par le compte MySQL admin.
+        AppLogger.warning(
+            'Compte MySQL sans droits de schéma, migrations ignorées');
+      }
 
       if (persistConfig) {
         await saveConfig(config);
-      }
-
-      try {
-        await _migrationService!.runPendingMigrations();
-      } catch (e) {
-        AppLogger.error('Erreur lors de l\'exécution des migrations', e);
-        await disconnect();
-        rethrow;
       }
     }
 
@@ -161,6 +164,7 @@ class MySQLService {
       await ongoing;
       return;
     }
+    final hadPool = _pool.isInitialized;
     final operation = _connectInternal(
       _config,
       runMigrations: false,
@@ -176,10 +180,10 @@ class MySQLService {
       }
     }
 
-    if (_pool.isInitialized) {
+    if (hadPool) {
       try {
-        await _pool.reset();
-        _usePool = true;
+        await _pool.initialize(_config);
+        _usePool = _pool.isInitialized;
       } catch (e) {
         _usePool = false;
         AppLogger.warning('Pool non reinitialise: $e');
@@ -290,7 +294,7 @@ class MySQLService {
     int retryCount = 0;
     const maxRetries = 3;
 
-    while (retryCount < maxRetries) {
+    while (true) {
       try {
         if (_connection == null || !_isConnected) {
           AppLogger.warning('Tentative de reconnexion automatique...');
@@ -314,6 +318,15 @@ class MySQLService {
             'Échec de la requête (tentative $retryCount/$maxRetries): $e');
         LoggingService()
             .logError('Erreur SQL (tentative $retryCount): $e', stackTrace);
+        if (e is mysql.MySqlException && _isPrivilegeError(e)) {
+          throw DatabaseException(
+            message:
+                'Votre compte MySQL n\'a pas les droits pour cette action.',
+            code: 'DB_PERMISSION_DENIED',
+            originalException: e,
+            stackTrace: stackTrace,
+          );
+        }
         final canRetry = _isReadOnly(sql) && _isConnectionFailure(e);
         if (!canRetry) {
           throw DatabaseException(
@@ -336,8 +349,11 @@ class MySQLService {
         await Future.delayed(Duration(milliseconds: 500 * retryCount));
       }
     }
-    throw Exception('Erreur fatale de connexion');
   }
+
+  /// 1044 : accès refusé à la base, 1142 : commande refusée sur une table.
+  bool _isPrivilegeError(mysql.MySqlException e) =>
+      e.errorNumber == 1044 || e.errorNumber == 1142;
 
   bool _isReadOnly(String sql) {
     final normalized = sql.trimLeft().toLowerCase();
