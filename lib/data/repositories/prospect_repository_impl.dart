@@ -25,9 +25,7 @@ class ProspectRepositoryImpl implements IProspectRepository {
 
   @override
   Future<void> createProspect(Map<String, dynamic> data) async {
-    final connection = _mysqlService.getConnection();
-
-    await connection.transaction((ctx) async {
+    await _mysqlService.transaction((ctx) async {
       final result = await ctx.query(
         SqlQueries.insertProspect,
         [
@@ -104,8 +102,7 @@ class ProspectRepositoryImpl implements IProspectRepository {
       );
     }
 
-    final connection = _mysqlService.getConnection();
-    await connection.transaction((ctx) async {
+    await _mysqlService.transaction((ctx) async {
       // 1. Vérification de la version pour le verrouillage optimiste
       if (data.containsKey('version')) {
         final checkVersion = await ctx.query(
@@ -163,8 +160,7 @@ class ProspectRepositoryImpl implements IProspectRepository {
 
   @override
   Future<void> updateStatus(int id, String newStatus, int changedBy) async {
-    final connection = _mysqlService.getConnection();
-    await connection.transaction((ctx) async {
+    await _mysqlService.transaction((ctx) async {
       // 1. Récupérer l'ancien statut et la version
       final current = await ctx.query(
         'SELECT status, version FROM Prospect WHERE id_prospect = ?',
@@ -211,9 +207,7 @@ class ProspectRepositoryImpl implements IProspectRepository {
   Future<void> createInteraction(Map<String, dynamic> data) async {
     // Utilisation d'une transaction pour garantir l'atomicité
     // (L'insertion de l'interaction et la mise à jour du statut)
-    final connection = _mysqlService.getConnection();
-
-    await connection.transaction((ctx) async {
+    await _mysqlService.transaction((ctx) async {
       // 1. Insérer l'interaction
       await ctx.query(
         SqlQueries.insertInteraction,
