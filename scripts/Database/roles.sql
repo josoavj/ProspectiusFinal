@@ -21,6 +21,10 @@
 
 USE Prospectius;
 
+-- Les comptes anonymes d'une installation par défaut ont priorité sur '%'
+-- et bloquent les comptes ci-dessous (comme mysql_secure_installation).
+DROP USER IF EXISTS ''@'localhost';
+
 CREATE USER IF NOT EXISTS 'prospectius_admin'@'%' IDENTIFIED BY 'CHANGE_ME';
 GRANT ALL PRIVILEGES ON Prospectius.* TO 'prospectius_admin'@'%';
 
