@@ -1,7 +1,7 @@
 class SqlQueries {
   // Accounts
   static const String findUserByUsername =
-      'SELECT * FROM Account WHERE username = ?';
+      'SELECT * FROM Account WHERE username = ? AND is_active = 1';
   static const String insertAccount = '''
     INSERT INTO Account (nom, prenom, email, username, password, type_compte, date_creation)
     VALUES (?, ?, ?, ?, ?, ?, NOW())
