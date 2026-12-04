@@ -49,4 +49,4 @@ Si vous êtes perdu dans le code ou si vous ne savez pas par où commencer, n'h�
 Merci de faire partie de l'aventure Prospectius ! 🚀
 
 ---
-*Réalisé avec par APEXNova Labs © 2025*
+Réalisé par APEXNova Labs · © 2025-2026 Josoa Vonjiniaina
