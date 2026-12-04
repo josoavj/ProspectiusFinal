@@ -72,7 +72,7 @@ Lors du tout premier lancement, Prospectius vous demandera de "brancher" votre b
 
 Si vous souhaitez modifier Prospectius, voici la marche à suivre :
 
-1. **Préparez vos outils** : Installez le kit de développement **Flutter (3.16+)**.
+1. **Préparez vos outils** : Installez le kit de développement **Flutter (3.47+)**.
 
 2. **Récupérez le code** :
 
