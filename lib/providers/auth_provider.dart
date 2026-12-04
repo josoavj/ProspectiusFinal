@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../models/account.dart';
 import '../domain/repositories/i_auth_repository.dart';
 import '../services/mysql_service.dart';
@@ -30,7 +30,7 @@ class AuthProvider extends ChangeNotifier {
       if (success) AppLogger.success('Base de données connectée');
       return success;
     } catch (e) {
-      _error = ExceptionHandler.getErrorMessage(e as Exception);
+      _error = ExceptionHandler.getErrorMessage(e);
       return false;
     } finally {
       _setLoading(false);
@@ -45,7 +45,7 @@ class AuthProvider extends ChangeNotifier {
       AppLogger.success('Utilisateur connecté: ${_currentUser!.username}');
       return true;
     } catch (e) {
-      _error = ExceptionHandler.getErrorMessage(e as Exception);
+      _error = ExceptionHandler.getErrorMessage(e);
       return false;
     } finally {
       _setLoading(false);
@@ -72,7 +72,7 @@ class AuthProvider extends ChangeNotifier {
       AppLogger.success('Compte créé avec succès');
       return true;
     } catch (e) {
-      _error = ExceptionHandler.getErrorMessage(e as Exception);
+      _error = ExceptionHandler.getErrorMessage(e);
       return false;
     } finally {
       _setLoading(false);
@@ -101,7 +101,7 @@ class AuthProvider extends ChangeNotifier {
       AppLogger.success('Premier administrateur créé');
       return recoveryCode;
     } catch (e) {
-      _error = ExceptionHandler.getErrorMessage(e as Exception);
+      _error = ExceptionHandler.getErrorMessage(e);
       return null;
     } finally {
       _setLoading(false);
@@ -123,7 +123,7 @@ class AuthProvider extends ChangeNotifier {
       );
       return true;
     } catch (e) {
-      _error = ExceptionHandler.getErrorMessage(e as Exception);
+      _error = ExceptionHandler.getErrorMessage(e);
       return false;
     } finally {
       _setLoading(false);
@@ -148,7 +148,7 @@ class AuthProvider extends ChangeNotifier {
       AppLogger.success('Code de récupération administrateur régénéré');
       return code;
     } catch (e) {
-      _error = ExceptionHandler.getErrorMessage(e as Exception);
+      _error = ExceptionHandler.getErrorMessage(e);
       return null;
     } finally {
       _setLoading(false);
@@ -196,7 +196,7 @@ class AuthProvider extends ChangeNotifier {
       await _authRepository.updateAccountRole(accountId, role);
       return true;
     } catch (e) {
-      _error = ExceptionHandler.getErrorMessage(e as Exception);
+      _error = ExceptionHandler.getErrorMessage(e);
       return false;
     } finally {
       _setLoading(false);
@@ -222,7 +222,7 @@ class AuthProvider extends ChangeNotifier {
       await _authRepository.deleteAccount(accountId);
       return true;
     } catch (e) {
-      _error = ExceptionHandler.getErrorMessage(e as Exception);
+      _error = ExceptionHandler.getErrorMessage(e);
       return false;
     } finally {
       _setLoading(false);
@@ -281,7 +281,7 @@ class AuthProvider extends ChangeNotifier {
       AppLogger.success('Mot de passe mis à jour avec succès');
       return true;
     } catch (e) {
-      _error = ExceptionHandler.getErrorMessage(e as Exception);
+      _error = ExceptionHandler.getErrorMessage(e);
       return false;
     } finally {
       _setLoading(false);
