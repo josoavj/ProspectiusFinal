@@ -5,54 +5,56 @@
 <h1 align="center">Prospectius</h1>
 
 <p align="center">
-  <strong>Le CRM nouvelle génération : Sécurisé, Collaboratif et Centré sur l'Humain</strong>
+  <strong>CRM de bureau pour Windows et Linux, avec vos données sur votre propre base MySQL</strong>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/version-1.3.0-blue" alt="Version">
   <img src="https://img.shields.io/badge/flutter-%3E%3D3.47-blue" alt="Flutter">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux-blue" alt="Platform">
-  <img src="https://img.shields.io/badge/security-RGPD--ready-green" alt="Security">
+  <img src="https://img.shields.io/badge/RGPD-consentement-green" alt="RGPD : suivi du consentement">
   <img src="https://img.shields.io/badge/licence-propri%C3%A9taire-red" alt="Licence propriétaire">
 </p>
 
-## Votre partenaire de croissance
+## Présentation
 
-Prospectius transforme la gestion de vos prospects en une expérience fluide et valorisante. Conçu pour les entreprises exigeantes, il allie la puissance d'un outil professionnel à la simplicité d'une interface moderne et intuitive.
+Prospectius est un CRM de bureau : pipeline Kanban, historique partagé entre les postes, rôles et sauvegardes. Les données restent sur votre propre base MariaDB ou MySQL.
 
-## Les forces de Prospectius
+## Fonctions
 
-### Sécurité & Confidentialité sans compromis
-*   **Souveraineté des données** : Vos informations restent sur VOTRE base MySQL. Aucun stockage cloud tiers.
-*   **Protection bancaire** : Mots de passe hachés avec BCrypt et stockage sécurisé des identifiants.
-*   **Sauvegardes SQL** : Exportez l'intégralité de vos données (Structure + Données) en un clic pour une tranquillité totale.
-*   **Outils RGPD** : Date et source du consentement sur chaque fiche, et purge par l’administrateur des prospects supprimés depuis plus de 30 jours.
+### Sécurité et confidentialité
+*   **Données chez vous** : vos informations restent sur votre base MySQL. Aucun stockage cloud tiers.
+*   **Protection des accès** : mots de passe hachés avec BCrypt ; le mot de passe de la base est rangé dans le coffre sécurisé du système.
+*   **Récupération du compte admin** : un code à usage unique, à enregistrer dans un fichier à la création du compte.
+*   **Sauvegardes SQL** : exportez toute votre base (structure et données) en un clic.
+*   **Outils RGPD** : date et source du consentement sur chaque fiche, et purge par l’administrateur des prospects supprimés depuis plus de 30 jours.
 
-### Pilotage Visuel & Productivité
-*   **Pipeline Kanban** : Gérez votre flux de vente par simple glisser-déposer entre les statuts (Intéressé, Négociation, Converti, Perdu).
-*   **Assistant Intelligent (Wizard)** : Un processus de création de prospect en 5 étapes pour ne rater aucun détail.
-*   **Multi-Téléphonie** : Gérez jusqu'à 3 numéros par prospect avec formatage automatique malgache (+261).
+### Pilotage visuel
+*   **Pipeline Kanban** : glissez-déposez vos prospects entre les statuts (Intéressé, Négociation, Converti, Perdu).
+*   **Assistant de création** : la saisie d’un prospect en 5 étapes.
+*   **Multi-téléphonie** : jusqu’à 3 numéros par prospect, avec formatage automatique malgache (+261).
+*   **Statistiques et export** : taux de conversion, et export des prospects vers Excel.
 
-### Mémoire Collaborative
-*   **Parcours du Prospect** : Suivez l'historique complet des changements de statut.
-*   **Suivi des Échanges** : Historisez chaque appel, email ou réunion avec précision.
-*   **Attribution (RBAC)** : Gérez les accès par rôle (Admin, Commercial) pour une collaboration sécurisée.
+### Travail en équipe
+*   **Parcours du prospect** : l’historique complet des changements de statut, avec leur auteur.
+*   **Suivi des échanges** : chaque appel, e-mail ou réunion.
+*   **Tâches et documents** : chaque fiche regroupe ses tâches et ses documents joints.
+*   **Accès par rôle (RBAC)** : rôles Administrateur, Commercial et Utilisateur dans l’application, et un compte MySQL par rôle qui limite les droits sur la base.
 
-### Performance & Robustesse
-*   **Architecture Modulaire** : Une structure organisée par domaine métier pour une maintenance facilitée.
-*   **Diagnostic Système** : Tableau de bord de santé technique intégré pour surveiller votre serveur MySQL.
-*   **Résilience** : Connexion à la base de données auto-réparatrice (Retry logic).
-*   **Vitesse** : Navigation native fluide avec raccourcis clavier (`Ctrl+F`, `Ctrl+N`, `F5`).
+### Fiabilité
+*   **Diagnostic système** : version du serveur, mode de connexion et état de la base, dans les paramètres.
+*   **Connexion résiliente** : reconnexion automatique à la base après une coupure réseau.
+*   **Raccourcis clavier** : `Ctrl+F` (recherche), `Ctrl+N` (nouveau prospect), `F5` (actualiser), `Échap` (fermer).
 
 ---
 
-## Installation & Déploiement
+## Installation
 
-### Utilisateurs (Production)
+### Utilisateurs
 
-1. **Serveur** : Installez MariaDB ou MySQL sur votre machine ou réseau.
-2.  **Logiciel** : Téléchargez et lancez `Prospectius_Setup.exe` (Windows) ou l'exécutable Linux.
-3.  **Connexion** : Saisissez vos accès lors du premier lancement. L'application prépare la base de données automatiquement.
+1. **Serveur** : installez MariaDB ou MySQL, importez `Database/Prospectius.sql`, puis créez les comptes par rôle avec `Database/roles.sql` (voir le [guide d’installation](./docs/INSTALLATION.md)).
+2. **Logiciel** : sous Windows, lancez `Prospectius_Setup_v1.3.0.exe` ou décompressez `prospectius-windows-x64.zip` ; sous Linux, installez le `.deb` ou décompressez `prospectius-linux-x64.tar.gz`.
+3. **Connexion** : le poste administrateur se connecte avec `prospectius_admin`, les autres avec `prospectius_commercial`. Sur le poste administrateur, créez le premier administrateur et enregistrez le fichier du code de récupération.
 
 ### Développeurs
 
