@@ -45,8 +45,8 @@ class LegalDocumentScreen extends StatelessWidget {
         _Section(
           title: '1. Éditeur et objet',
           paragraphs: [
-            'Prospectius est une application de gestion de prospects, de tâches, d’interactions et de documents. APEXNova Labs est uniquement le nom d’une organisation GitHub associée au projet ; cette organisation n’est pas présentée comme une société, une association ou une autre personne morale.',
-            'L’identité, la forme juridique, l’adresse légale, les numéros d’immatriculation et les coordonnées du responsable de publication ou de l’éditeur doivent être définis avant toute exploitation commerciale. L’adresse de contact actuellement indiquée est Antananarivo 101, Madagascar, et l’e-mail est josoavonjiniaina13@gmail.com.',
+            'Prospectius est une application de gestion de prospects, de tâches, d’interactions et de documents. Elle est éditée par Josoa Vonjiniaina, personne physique, également responsable de la publication.',
+            'Contact de l’éditeur : Antananarivo 101, Madagascar, josoavonjiniaina13@gmail.com. APEXNova Labs est le nom de l’organisation GitHub du projet ; ce n’est ni une société ni une association.',
           ],
         ),
         _Section(
@@ -74,13 +74,13 @@ class LegalDocumentScreen extends StatelessWidget {
           title: '5. Données de prospection et conformité',
           paragraphs: [
             'L’utilisateur doit disposer d’une base légale pour chaque collecte et utilisation de données de prospects et respecter les obligations d’information, d’opposition, de consentement lorsque requis, de conservation et de prospection commerciale applicables à la personne concernée.',
-            'Lorsque l’utilisateur saisit des données pour le compte de son organisation, il reste responsable du respect de la réglementation applicable. APEXNova Labs, en tant qu’organisation GitHub du projet, ne doit pas être considéré comme le responsable de traitement ou le sous-traitant juridique tant qu’une entité ou une personne responsable n’a pas été formellement désignée.',
+            'Lorsque l’utilisateur saisit des données pour le compte de son organisation, il reste responsable du respect de la réglementation applicable. L’éditeur n’a pas accès aux données enregistrées dans la base de l’organisation : il n’en est ni le responsable de traitement ni le sous-traitant. L’organisation qui installe Prospectius en est responsable.',
           ],
         ),
         _Section(
           title: '6. Documents et propriété intellectuelle',
           paragraphs: [
-            'L’utilisateur conserve ses droits sur les contenus qu’il saisit et garantit qu’il dispose des autorisations nécessaires. Prospectius est conçu pour enregistrer ces contenus dans la base de données configurée par l’utilisateur, généralement installée localement ou sur l’infrastructure de son organisation. L’organisation GitHub du projet n’en reçoit pas une copie en ligne par défaut.',
+            'L’utilisateur conserve ses droits sur les contenus qu’il saisit et garantit qu’il dispose des autorisations nécessaires. Prospectius est conçu pour enregistrer ces contenus dans la base de données configurée par l’utilisateur, généralement installée localement ou sur l’infrastructure de son organisation. L’éditeur n’en reçoit pas de copie.',
             'Le logiciel, son interface, sa marque, sa documentation et ses éléments graphiques sont protégés par les droits applicables. Toute reproduction, extraction, modification, ingénierie inverse ou exploitation non autorisée est interdite, sauf disposition impérative contraire.',
             'Ces droits appartiennent à Josoa Vonjiniaina. Leur usage est encadré par la licence propriétaire de Prospectius (fichier LICENSE) : l’utilisation interne des versions officielles est gratuite ; la modification, la redistribution et l’exploitation commerciale demandent une autorisation écrite.',
           ],
@@ -89,7 +89,7 @@ class LegalDocumentScreen extends StatelessWidget {
           title: '7. Disponibilité, sauvegardes et limites',
           paragraphs: [
             'L’application est fournie avec des obligations de moyens. Des indisponibilités peuvent résulter de la maintenance, d’un problème sur l’ordinateur ou le réseau local, d’une défaillance de la base configurée ou d’événements hors du contrôle raisonnable de l’éditeur.',
-            'L’utilisateur doit conserver ses propres sauvegardes des informations importantes. Sauf faute prouvée du responsable légal identifié ou disposition légale impérative, aucune garantie n’est donnée quant à l’absence totale d’interruption ni à l’exactitude des décisions commerciales prises à partir des données du service.',
+            'L’utilisateur doit conserver ses propres sauvegardes des informations importantes. Sauf faute prouvée de l’éditeur ou disposition légale impérative, aucune garantie n’est donnée quant à l’absence totale d’interruption ni à l’exactitude des décisions commerciales prises à partir des données du service.',
             'Aucune disposition ne limite les responsabilités qui ne peuvent pas l’être légalement, notamment en cas de dol, faute lourde, atteinte aux droits fondamentaux ou obligation impérative de sécurité.',
           ],
         ),
@@ -119,7 +119,7 @@ class LegalDocumentScreen extends StatelessWidget {
         _Section(
           title: '1. Responsable et périmètre',
           paragraphs: [
-            'APEXNova Labs est uniquement l’organisation GitHub associée au projet et ne constitue pas, à elle seule, le responsable juridique du traitement. Le responsable du traitement, l’éditeur ou le responsable de publication doit être identifié séparément avant déploiement commercial. Le contact actuellement indiqué est à Antananarivo 101, Madagascar.',
+            'Prospectius est édité par Josoa Vonjiniaina (Antananarivo 101, Madagascar). Les données saisies dans l’application sont enregistrées dans la base choisie par l’organisation qui installe Prospectius, responsable de leur traitement ; l’éditeur ne les reçoit pas. Il est responsable des seules données qu’il reçoit directement, par exemple les demandes envoyées à son adresse. APEXNova Labs est le nom de l’organisation GitHub du projet.',
             'Cette politique décrit les traitements réalisés par l’application. Elle s’applique aux utilisateurs de Madagascar, d’Afrique, de l’Union européenne et des autres pays où Prospectius est proposé, sous réserve des règles locales impératives.',
           ],
         ),
@@ -176,7 +176,7 @@ class LegalDocumentScreen extends StatelessWidget {
         _Section(
           title: '8. Transferts internationaux et mineurs',
           paragraphs: [
-            'Lorsque la base reste sur l’ordinateur ou le réseau local de l’utilisateur, Prospectius n’effectue pas de transfert international de ces données vers l’organisation GitHub du projet. Si l’utilisateur choisit de placer sa base sur un serveur distant, il devient responsable de vérifier les garanties de sécurité, de confidentialité et de transfert international requises par la réglementation applicable, notamment le RGPD pour les utilisateurs européens.',
+            'Lorsque la base reste sur l’ordinateur ou le réseau local de l’utilisateur, Prospectius n’effectue pas de transfert international de ces données vers l’éditeur. Si l’utilisateur choisit de placer sa base sur un serveur distant, il devient responsable de vérifier les garanties de sécurité, de confidentialité et de transfert international requises par la réglementation applicable, notamment le RGPD pour les utilisateurs européens.',
             'Prospectius n’est pas destiné aux enfants. Les mineurs ne doivent pas créer de compte sans l’autorisation et la supervision de leur représentant légal lorsque la loi l’exige.',
           ],
         ),
@@ -329,7 +329,7 @@ class _ContactSection extends StatelessWidget {
               'Toute question relative à ces documents ou à vos données peut être envoyée à :'),
           const SizedBox(height: 6),
           const _DocumentLink(
-            label: 'Écrire à APEXNova Labs',
+            label: 'Écrire à l’éditeur',
             uri: 'mailto:josoavonjiniaina13@gmail.com',
             icon: Icons.mail_outline_rounded,
           ),
