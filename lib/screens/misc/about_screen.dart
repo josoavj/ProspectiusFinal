@@ -251,13 +251,13 @@ class AboutScreen extends StatelessWidget {
                       _buildFeatureTile(
                           Icons.backup_outlined,
                           'Sauvegardes SQL',
-                          'Export complet (Structure + Données) en un clic pour une sécurité totale.'),
+                          'Export complet (Structure + Données) en un clic.'),
                       _buildFeatureTile(
                           Icons.verified_user_outlined,
                           'Conformité RGPD',
                           'Suivi du consentement et purge des données supprimées par l’administrateur.'),
                       _buildFeatureTile(Icons.lock_outline, 'Protection BCrypt',
-                          'Chiffrement de niveau militaire pour tous les accès utilisateurs.'),
+                          'Mots de passe et codes de récupération hachés avec BCrypt.'),
                     ]),
                     const SizedBox(height: 24),
                     _buildFeatureGroup('Productivité', [
@@ -271,8 +271,8 @@ class AboutScreen extends StatelessWidget {
                           'Générez des rapports complets avec statistiques intégrées.'),
                       _buildFeatureTile(
                           Icons.history_edu_outlined,
-                          'Journal d\'Audit',
-                          'Traçabilité complète de toutes les actions sensibles effectuées.'),
+                          'Historique des statuts',
+                          'Chaque changement de statut est enregistré avec son auteur.'),
                     ]),
                   ],
                 ),
@@ -457,7 +457,7 @@ class AboutScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'Organisation GitHub associée au projet — cette mention ne constitue pas une désignation juridique',
+                        'Organisation GitHub du projet. L\'éditeur de Prospectius est Josoa Vonjiniaina.',
                         style: TextStyle(
                             color: colorScheme.onSurfaceVariant,
                             fontSize: 13,

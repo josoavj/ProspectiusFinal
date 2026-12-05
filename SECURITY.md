@@ -1,18 +1,18 @@
 # Votre sécurité est notre priorité
 
-Ce document vous explique comment Prospectius protège vos informations les plus précieuses. Dans un monde de plus en plus connecté, nous avons fait le choix de la protection maximale par la simplicité et la souveraineté.
+Ce document explique comment Prospectius protège vos données et comment signaler une faille.
 
 ---
 
-## 🛡️ Les piliers de votre protection (Version 1.3.0)
+## Les protections de Prospectius (version 1.3.0)
 
-### 1. Souveraineté Totale des Données
+### 1. Des données chez vous
 Contrairement aux outils CRM classiques dans le "Cloud", Prospectius stocke vos informations **localement** ou sur votre propre serveur MySQL. Vos contacts, vos contrats et vos stratégies ne transitent jamais par nos serveurs. Vous possédez vos données, physiquement.
 
 ### 2. Un coffre-fort pour vos accès
-Nous utilisons des technologies de pointe pour protéger vos informations sensibles :
-- **Chiffrement BCrypt** : Votre mot de passe n'est jamais enregistré en clair. Il est haché avec un sel unique, rendant toute lecture impossible, même en cas d'accès direct à la base.
-- **Enclave sécurisée** : Les accès à votre base de données sont stockés dans le coffre-fort numérique de votre système d'exploitation (Windows Keystore ou Linux Secret Service).
+Les secrets ne sont jamais enregistrés en clair :
+- **Hachage BCrypt** : votre mot de passe et les codes de récupération sont hachés avec un sel unique. On ne peut pas les relire depuis la base ; un mot de passe faible reste toutefois devinable, d'où la règle des 8 caractères.
+- **Stockage sécurisé** : le mot de passe de la base de données est rangé dans le coffre du système (DPAPI sous Windows, Secret Service sous Linux).
 
 ### 3. Droits par rôle dans la base
 Chaque poste se connecte à MySQL avec un compte limité à son rôle (script `scripts/Database/roles.sql`) :
@@ -30,7 +30,7 @@ Nous avons ajouté un module de **Sauvegarde SQL complète** (Structure + Donné
 
 ### 5. Conformité RGPD & Confidentialité
 - **Consentement Traceable** : L'application vous permet d'enregistrer la date et la source de l'accord du prospect.
-- **Droit à l'oubli** : Un système de purge automatique supprime réellement les données après 30 jours dans la corbeille.
+- **Droit à l'oubli** : l'administrateur peut purger définitivement les prospects supprimés depuis plus de 30 jours (Paramètres).
 - **Verrouillage Optimiste** : Empêche l'écrasement accidentel de données lors d'un travail d'équipe.
 
 ---
