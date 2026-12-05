@@ -1,23 +1,189 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sécurité | Prospectius</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;650;700;750&display=swap" rel="stylesheet"><link rel="stylesheet" href="../presentation.css"><link rel="stylesheet" href="docs.css"><script>document.documentElement.classList.add("js")</script></head><body><header><div class="wrap"><nav aria-label="Navigation principale"><a class="brand" href="../index.html"><img src="../assets/logo-mark.svg" width="28" height="28" alt="">Prospectius</a><div class="menu" id="site-menu"><a href="index.html" aria-current="true">Documentation</a><a href="../index.html#telecharger">Télécharger</a><a href="../index.html#ressources">Ressources</a><a class="menu-extra" href="https://github.com/josoavj/ProspectiusFinal" target="_blank" rel="noopener">Voir sur GitHub</a></div><div class="actions"><a class="btn sm ghost" href="https://github.com/josoavj/ProspectiusFinal" target="_blank" rel="noopener">GitHub</a><a class="btn sm primary" href="../index.html">Accueil</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Ouvrir le menu"><span></span><span></span></button></div></nav></div></header><main class="doc-main"><nav class="doc-nav" aria-label="Documentation"><p>Documentation</p><ul><li><a href="index.html">Vue d’ensemble</a></li><li><a href="quickstart.html">Démarrage rapide</a></li><li><a href="installation.html">Installation</a></li><li><a href="architecture.html">Architecture</a></li><li><a href="security.html" aria-current="page">Sécurité</a></li><li><a href="terms.html">Conditions d’utilisation</a></li><li><a href="privacy.html">Confidentialité</a></li></ul></nav><article><p class="meta">Politique de sécurité</p><h1>La sécurité de Prospectius</h1><p class="lead">La base de données est choisie et administrée par l’organisation qui déploie Prospectius.</p><h2>Mesures intégrées</h2><ul><li>Hachage BCrypt des mots de passe et codes de récupération.</li><li>Stockage sécurisé du mot de passe de base lorsque la plateforme le permet.</li><li>Contrôle des rôles par la base elle-même : un compte MySQL administrateur et un compte commercial aux droits limités (<code>roles.sql</code>).</li><li>Confirmation des opérations administratives sensibles ; les comptes sont désactivés plutôt que supprimés pour garder un historique fiable.</li><li>Transactions, verrous et gestion des conflits pour les opérations critiques.</li><li>Sauvegarde SQL depuis les paramètres, et scripts SQL pour recréer la base.</li></ul><h2>Recommandations</h2><ul><li>N’exposez pas directement le port MySQL sur Internet ; utilisez un réseau privé ou un VPN.</li><li>Utilisez des mots de passe uniques et réservez <code>prospectius_admin</code> au poste administrateur. Limite connue : le compte commercial peut lire tous les prospects et les hachages de mots de passe.</li><li>Maintenez le système, MariaDB et Prospectius à jour.</li><li>Protégez les sauvegardes et les codes de récupération hors de l’application.</li></ul><h2>Signaler une vulnérabilité</h2><p>Ne publiez pas une faille non corrigée. Envoyez une description reproductible, l’impact, les versions concernées et, si possible, une proposition de correction à <a href="mailto:josoavonjiniaina13@gmail.com">josoavonjiniaina13@gmail.com</a>.</p><p>Évitez d’inclure des mots de passe, données personnelles ou copies de bases réelles dans votre signalement.</p></article></main><footer>
-<div class="wrap">
-  <div class="footer-brand">
-    <img src="../assets/logo-white.svg" height="30" alt="Prospectius">
-    <p>CRM de bureau pour Windows et Linux. Vos données restent sur votre base MySQL.</p>
-    <small>© 2025-2026 Josoa Vonjiniaina (APEXNova Labs). <a href="https://github.com/josoavj/ProspectiusFinal/blob/master/LICENSE" target="_blank" rel="noopener">Licence propriétaire</a>.</small>
-  </div>
-  <div class="footer-links">
-    <div>
-      <strong>Documentation</strong>
-      <a href="index.html">Centre de documentation</a>
-      <a href="../index.html">Page principale</a>
-      <a href="../index.html#telecharger">Téléchargements</a>
-    </div>
-    <div>
-      <strong>Projet</strong>
-      <a href="https://github.com/josoavj/ProspectiusFinal/issues" target="_blank" rel="noopener">Support et signalement</a>
-      <a class="footer-github" href="https://github.com/josoavj/ProspectiusFinal" target="_blank" rel="noopener">Voir le projet sur GitHub</a>
-    </div>
-  </div>
-</div>
-</footer><script src="../site.js" defer></script>
-</body></html>
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sécurité | Prospectius</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;650;700;750&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../presentation.css" />
+    <link rel="stylesheet" href="docs.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <nav aria-label="Navigation principale">
+          <a class="brand" href="../index.html"
+            ><img
+              src="../assets/logo-mark.svg"
+              width="28"
+              height="28"
+              alt=""
+            />Prospectius</a
+          >
+          <div class="menu" id="site-menu">
+            <a href="index.html" aria-current="true">Documentation</a
+            ><a href="../index.html#telecharger">Télécharger</a
+            ><a href="../index.html#ressources">Ressources</a
+            ><a
+              class="menu-extra"
+              href="https://github.com/josoavj/ProspectiusFinal"
+              target="_blank"
+              rel="noopener"
+              >Voir sur GitHub</a
+            >
+          </div>
+          <div class="actions">
+            <a
+              class="btn sm ghost"
+              href="https://github.com/josoavj/ProspectiusFinal"
+              target="_blank"
+              rel="noopener"
+              >GitHub</a
+            ><a class="btn sm primary" href="../index.html">Accueil</a
+            ><button
+              class="menu-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="site-menu"
+              aria-label="Ouvrir le menu"
+            >
+              <span></span><span></span>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <main class="doc-main">
+      <nav class="doc-nav" aria-label="Documentation">
+        <p>Documentation</p>
+        <ul>
+          <li><a href="index.html">Vue d’ensemble</a></li>
+          <li><a href="quickstart.html">Démarrage rapide</a></li>
+          <li><a href="installation.html">Installation</a></li>
+          <li><a href="architecture.html">Architecture</a></li>
+          <li><a href="security.html" aria-current="page">Sécurité</a></li>
+          <li><a href="terms.html">Conditions d’utilisation</a></li>
+          <li><a href="privacy.html">Confidentialité</a></li>
+        </ul>
+      </nav>
+      <article>
+        <p class="meta">Politique de sécurité</p>
+        <h1>La sécurité de Prospectius</h1>
+        <p class="lead">
+          La base de données est choisie et administrée par l’organisation qui
+          déploie Prospectius.
+        </p>
+        <h2>Mesures intégrées</h2>
+        <ul>
+          <li>Hachage BCrypt des mots de passe et codes de récupération.</li>
+          <li>
+            Stockage sécurisé du mot de passe de base lorsque la plateforme le
+            permet.
+          </li>
+          <li>
+            Contrôle des rôles par la base elle-même : un compte MySQL
+            administrateur et un compte commercial aux droits limités
+            (<code>roles.sql</code>).
+          </li>
+          <li>
+            Confirmation des opérations administratives sensibles ; les comptes
+            sont désactivés plutôt que supprimés pour garder un historique
+            fiable.
+          </li>
+          <li>
+            Transactions, verrous et gestion des conflits pour les opérations
+            critiques.
+          </li>
+          <li>
+            Sauvegarde SQL depuis les paramètres, et scripts SQL pour recréer la
+            base.
+          </li>
+        </ul>
+        <h2>Recommandations</h2>
+        <ul>
+          <li>
+            N’exposez pas directement le port MySQL sur Internet ; utilisez un
+            réseau privé ou un VPN.
+          </li>
+          <li>
+            Utilisez des mots de passe uniques et réservez
+            <code>prospectius_admin</code> au poste administrateur. Limite
+            connue : le compte commercial peut lire tous les prospects et les
+            hachages de mots de passe.
+          </li>
+          <li>Maintenez le système, MariaDB et Prospectius à jour.</li>
+          <li>
+            Protégez les sauvegardes et les codes de récupération hors de
+            l’application.
+          </li>
+        </ul>
+        <h2>Signaler une vulnérabilité</h2>
+        <p>
+          Ne publiez pas une faille non corrigée. Envoyez une description
+          reproductible, l’impact, les versions concernées et, si possible, une
+          proposition de correction à
+          <a href="mailto:josoavonjiniaina13@gmail.com"
+            >josoavonjiniaina13@gmail.com</a
+          >.
+        </p>
+        <p>
+          Évitez d’inclure des mots de passe, données personnelles ou copies de
+          bases réelles dans votre signalement.
+        </p>
+      </article>
+    </main>
+    <footer>
+      <div class="wrap">
+        <div class="footer-brand">
+          <img src="../assets/logo-white.svg" height="30" alt="Prospectius" />
+          <p>
+            CRM de bureau pour Windows et Linux. Vos données restent sur votre
+            base MySQL.
+          </p>
+          <small
+            >© 2025-2026 Josoa Vonjiniaina (APEXNova Labs).
+            <a
+              href="https://github.com/josoavj/ProspectiusFinal/blob/master/LICENSE"
+              target="_blank"
+              rel="noopener"
+              >Licence propriétaire</a
+            >.</small
+          >
+        </div>
+        <div class="footer-links">
+          <div>
+            <strong>Documentation</strong>
+            <a href="index.html">Centre de documentation</a>
+            <a href="../index.html">Page principale</a>
+            <a href="../index.html#telecharger">Téléchargements</a>
+          </div>
+          <div>
+            <strong>Projet</strong>
+            <a
+              href="https://github.com/josoavj/ProspectiusFinal/issues"
+              target="_blank"
+              rel="noopener"
+              >Support et signalement</a
+            >
+            <a
+              class="footer-github"
+              href="https://github.com/josoavj/ProspectiusFinal"
+              target="_blank"
+              rel="noopener"
+              >Voir le projet sur GitHub</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="../site.js" defer></script>
+  </body>
+</html>
