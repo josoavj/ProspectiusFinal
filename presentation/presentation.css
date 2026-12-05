@@ -30,7 +30,13 @@ nav{display:flex;align-items:center;gap:28px;height:64px}
 .menu a{color:var(--muted);text-decoration:none;font-size:.94rem;font-weight:600}
 .menu a:hover{color:var(--ink)}
 .actions{display:flex;gap:10px}
-@media(max-width:860px){.menu{display:none}}
+/* Petits écrans : les liens passent sur une seconde ligne défilante au lieu de disparaître. */
+@media(max-width:860px){
+  html{scroll-padding-top:120px}
+  nav{flex-wrap:wrap;height:auto;gap:0 16px;padding-top:10px}
+  .menu{order:3;width:100%;gap:22px;overflow-x:auto;white-space:nowrap;padding:8px 0 10px;scrollbar-width:none}
+  .menu::-webkit-scrollbar{display:none}
+}
 @media(max-width:480px){.actions .ghost{display:none}}
 
 /* buttons */
@@ -122,10 +128,14 @@ code{font:500 .88em ui-monospace,Menlo,Consolas,monospace;background:var(--tint)
 .links a span{display:block;font-weight:500;font-size:.9rem;color:var(--muted);margin-top:2px}
 .links a:hover{border-color:var(--blue);transform:translateY(-2px)}
 .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-.person{display:flex;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
-.av{flex:none;width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800}
+.person{display:flex;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.person:hover{border-color:var(--blue);transform:translateY(-2px)}
+/* La lettre reste visible si l’avatar GitHub ne charge pas. */
+.av{position:relative;overflow:hidden;flex:none;width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .person h3{margin:0}
 .person p{margin:0;color:var(--muted);font-size:.92rem}
+.person .gh{display:block;margin-top:6px;color:var(--blue-d);font-size:.88rem;font-weight:600}
 .alt{background:var(--surface);border-block:1px solid var(--line)}
 .alt .links a,.alt .person{background:var(--bg)}
 footer{background:var(--navy);color:#B6C3DD;padding:56px 0 42px;font-size:.92rem}
