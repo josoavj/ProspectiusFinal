@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#2563EB">
+<meta name="theme-color" content="#1565C0">
 <title>Prospectius : CRM de bureau pour Windows et Linux</title>
 <meta name="description" content="Prospectius : logiciel de gestion de prospects (CRM) pour Windows et Linux. Pipeline Kanban, données sur votre base MySQL, rôles Admin/Commercial, suivi du consentement (RGPD).">
 <meta property="og:title" content="Prospectius : CRM de bureau pour Windows et Linux">
@@ -12,8 +12,9 @@
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;650;700;750&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="presentation.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <header>
@@ -23,15 +24,17 @@
         <img src="assets/logo-mark.svg" width="28" height="28" alt="">
         Prospectius
       </a>
-      <div class="menu">
+      <div class="menu" id="site-menu">
         <a href="#forces">Fonctionnalités</a>
         <a href="#telecharger">Télécharger</a>
         <a href="#installation">Installation</a>
         <a href="#ressources">Documentation</a>
+        <a class="menu-extra" href="https://github.com/josoavj/ProspectiusFinal" target="_blank" rel="noopener">Voir sur GitHub</a>
       </div>
       <div class="actions">
         <a class="btn sm ghost" href="https://github.com/josoavj/ProspectiusFinal" target="_blank" rel="noopener">GitHub</a>
         <a class="btn sm primary" href="#telecharger">Télécharger</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Ouvrir le menu"><span></span><span></span></button>
       </div>
     </nav>
   </div>
@@ -39,19 +42,16 @@
 
 <main id="top">
   <div class="hero">
-    <div class="wrap">
-      <h1>Vos prospects, vos données, chez vous.</h1>
-      <p class="sub">Prospectius est un CRM de bureau pour Windows et Linux : pipeline Kanban, historique partagé et stockage sur votre propre base MySQL.</p>
-      <div class="cta">
-        <a class="btn primary" href="#telecharger">Télécharger Prospectius</a>
-        <a class="btn ghost" href="https://github.com/josoavj/ProspectiusFinal" target="_blank" rel="noopener">Voir sur GitHub</a>
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Vos prospects, vos données, chez vous.</h1>
+        <p class="sub">Prospectius est un CRM de bureau pour Windows et Linux : pipeline Kanban, historique partagé et stockage sur votre propre base MySQL.</p>
+        <div class="cta">
+          <a class="btn primary" href="#telecharger">Télécharger Prospectius</a>
+          <a class="btn ghost" href="https://github.com/josoavj/ProspectiusFinal" target="_blank" rel="noopener">Voir sur GitHub</a>
+        </div>
+        <p class="facts"><strong>Version 1.3.0</strong>, pour Windows et Linux.</p>
       </div>
-      <ul class="badges" aria-label="Informations clés">
-        <li>Version 1.3.0</li>
-        <li>Flutter ≥ 3.47</li>
-        <li>Windows et Linux</li>
-        <li>Outils RGPD</li>
-      </ul>
 
       <div class="win" aria-label="Aperçu de l’application">
         <div class="bar"><i></i><i></i><i></i><span>Prospectius</span></div>
@@ -198,7 +198,7 @@
           <div>
             <h3>Josoa Vonjiniaina</h3>
             <p>Conception, développement fullstack et architecture</p>
-            <span class="gh"><span aria-hidden="true">↗</span> @josoavj sur GitHub</span>
+            <span class="gh">@josoavj sur GitHub</span>
           </div>
         </a>
         <a class="person" href="https://github.com/AinaMaminirina18" target="_blank" rel="noopener">
@@ -206,7 +206,7 @@
           <div>
             <h3>Maminirina Andriamasinoro</h3>
             <p>Testeur, responsable qualité</p>
-            <span class="gh"><span aria-hidden="true">↗</span> @AinaMaminirina18 sur GitHub</span>
+            <span class="gh">@AinaMaminirina18 sur GitHub</span>
           </div>
         </a>
         <a class="person" href="https://github.com/APEXNovaLabs" target="_blank" rel="noopener">
@@ -214,7 +214,7 @@
           <div>
             <h3>APEXNova Labs</h3>
             <p>Organisation GitHub du projet</p>
-            <span class="gh"><span aria-hidden="true">↗</span> @APEXNovaLabs sur GitHub</span>
+            <span class="gh">@APEXNovaLabs sur GitHub</span>
           </div>
         </a>
       </div>
@@ -227,7 +227,7 @@
     <div class="footer-brand">
       <img src="assets/logo-white.svg" height="30" alt="Prospectius">
       <p>CRM de bureau pour Windows et Linux. Vos données restent sur votre base MySQL.</p>
-      <small>© 2025-2026 Josoa Vonjiniaina (APEXNova Labs) · Prospectius · <a href="https://github.com/josoavj/ProspectiusFinal/blob/master/LICENSE" target="_blank" rel="noopener">Licence propriétaire</a></small>
+      <small>© 2025-2026 Josoa Vonjiniaina (APEXNova Labs). <a href="https://github.com/josoavj/ProspectiusFinal/blob/master/LICENSE" target="_blank" rel="noopener">Licence propriétaire</a>.</small>
     </div>
     <div class="footer-links">
       <div>
@@ -240,12 +240,13 @@
         <strong>Projet</strong>
         <a href="docs/index.html">Centre de documentation</a>
         <a href="https://github.com/josoavj/ProspectiusFinal/issues" target="_blank" rel="noopener">Support et signalement</a>
-        <a class="footer-github" href="https://github.com/josoavj/ProspectiusFinal" target="_blank" rel="noopener"><span aria-hidden="true">↗</span> Voir le projet sur GitHub</a>
+        <a class="footer-github" href="https://github.com/josoavj/ProspectiusFinal" target="_blank" rel="noopener">Voir le projet sur GitHub</a>
       </div>
     </div>
   </div>
 </footer>
 
+<script src="site.js" defer></script>
 <script src="presentation.js" defer></script>
 </body>
 </html>
