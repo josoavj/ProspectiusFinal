@@ -2,7 +2,7 @@
 
 Toutes les modifications notables de ce projet seront documentées dans ce fichier.
 
-## [1.3.0] - 2026-12-04
+## [1.3.0] - 2026-12-05
 
 ### Modifié
 
