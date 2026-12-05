@@ -1,35 +1,168 @@
-.doc-main{max-width:1160px;margin:0 auto;padding:clamp(32px,6vw,80px) var(--gutter);display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;align-items:start}
-.doc-main article{max-width:860px;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(22px,5vw,56px)}
-.doc-main h1{font-size:clamp(2rem,5vw,3.25rem);margin:0 0 12px;overflow-wrap:break-word;hyphens:auto}
-.doc-main h2{font-size:clamp(1.4rem,3vw,2rem);margin:44px 0 14px;padding-top:24px;border-top:1px solid var(--line)}
-.doc-main h3{margin-top:28px}
-.doc-main .lead{color:var(--muted);font-size:1.12rem;max-width:58ch}
-.doc-main p,.doc-main li{max-width:72ch}
-.doc-main li{margin:7px 0}
-.doc-main pre{background:var(--navy);color:#DCE8F7;padding:18px;border-radius:var(--r);overflow:auto;font-size:.9rem}
-.meta{color:var(--muted);font-size:.9rem}
+.doc-main {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: clamp(32px, 6vw, 80px) var(--gutter);
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+.doc-main article {
+  max-width: 860px;
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: clamp(22px, 5vw, 56px);
+}
+.doc-main h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  margin: 0 0 12px;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+.doc-main h2 {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  margin: 44px 0 14px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.doc-main h3 {
+  margin-top: 28px;
+}
+.doc-main .lead {
+  color: var(--muted);
+  font-size: 1.12rem;
+  max-width: 58ch;
+}
+.doc-main p,
+.doc-main li {
+  max-width: 72ch;
+}
+.doc-main li {
+  margin: 7px 0;
+}
+.doc-main pre {
+  background: var(--navy);
+  color: #dce8f7;
+  padding: 18px;
+  border-radius: var(--r);
+  overflow: auto;
+  font-size: 0.9rem;
+}
+.meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
 
 /* Cartes du centre de documentation : font et margin annulent la carte Kanban de presentation.css. */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:32px}
-.cards .card{display:block;margin:0;padding:20px 22px;font:inherit;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);text-decoration:none;color:var(--ink);transition:border-color .15s}
-.cards .card:hover{border-color:var(--blue)}
-.cards .card strong{display:block;margin-bottom:4px;color:var(--blue)}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin-top: 32px;
+}
+.cards .card {
+  display: block;
+  margin: 0;
+  padding: 20px 22px;
+  font: inherit;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 0.15s;
+}
+.cards .card:hover {
+  border-color: var(--blue);
+}
+.cards .card strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--blue);
+}
 
 /* Menu des documentations ; display et height annulent la règle nav de l’en-tête. */
-.doc-nav{display:block;height:auto;position:sticky;top:calc(var(--header) + 24px)}
-.doc-nav p{margin:0 0 10px 12px;font-size:.9rem;font-weight:650;color:var(--muted)}
-.doc-nav ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.doc-nav a{display:block;padding:9px 12px;border-radius:var(--r-sm);color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
-.doc-nav a:hover{background:var(--surface);color:var(--blue)}
-.doc-nav a[aria-current="page"]{background:var(--tint);color:var(--blue);box-shadow:inset 3px 0 0 var(--amber)}
-
-@media(max-width:900px){
-  .doc-main{grid-template-columns:minmax(0,1fr);gap:16px}
-  .doc-nav{position:static}
-  .doc-nav p{display:none}
-  .doc-nav ul{display:flex;gap:8px;overflow-x:auto;margin:0 calc(var(--gutter) * -1);padding:0 var(--gutter) 6px;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 85%,transparent);mask-image:linear-gradient(to right,#000 85%,transparent)}
-  .doc-nav ul::-webkit-scrollbar{display:none}
-  .doc-nav a{white-space:nowrap;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:.9rem}
-  .doc-nav a[aria-current="page"]{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:none}
+.doc-nav {
+  display: block;
+  height: auto;
+  position: sticky;
+  top: calc(var(--header) + 24px);
 }
-@media(max-width:600px){.doc-main article{border-radius:var(--r)}}
+.doc-nav p {
+  margin: 0 0 10px 12px;
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: var(--muted);
+}
+.doc-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+.doc-nav a {
+  display: block;
+  padding: 9px 12px;
+  border-radius: var(--r-sm);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.doc-nav a:hover {
+  background: var(--surface);
+  color: var(--blue);
+}
+.doc-nav a[aria-current="page"] {
+  background: var(--tint);
+  color: var(--blue);
+  box-shadow: inset 0 0 0;
+}
+
+@media (max-width: 900px) {
+  .doc-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .doc-nav {
+    position: static;
+  }
+  .doc-nav p {
+    display: none;
+  }
+  .doc-nav ul {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    margin: 0 calc(var(--gutter) * -1);
+    padding: 0 var(--gutter) 6px;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
+    mask-image: linear-gradient(to right, #000 85%, transparent);
+  }
+  .doc-nav ul::-webkit-scrollbar {
+    display: none;
+  }
+  .doc-nav a {
+    white-space: nowrap;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 0.9rem;
+  }
+  .doc-nav a[aria-current="page"] {
+    background: var(--blue);
+    color: #fff;
+    border-color: var(--blue);
+    box-shadow: none;
+  }
+}
+@media (max-width: 600px) {
+  .doc-main article {
+    border-radius: var(--r);
+  }
+}
