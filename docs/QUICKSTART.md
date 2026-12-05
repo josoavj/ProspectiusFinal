@@ -20,7 +20,7 @@ Vous voulez explorer le code. Le modifier ou compiler votre propre version deman
 
 Récupérez l'installeur correspondant à votre système :
 - **Windows :** `Prospectius_Setup_v1.3.0.exe`
-- **Linux :** Téléchargez l'exécutable `prospectius` (Donnez-lui les droits d'exécution).
+- **Linux :** le paquet `.deb` (Debian, Ubuntu) ou l'archive `prospectius-linux-x64.tar.gz`, à décompresser avant de lancer `bundle/prospectius`.
 
 ### Étape 2 : Stockage (MySQL)
 
@@ -33,6 +33,8 @@ Prospectius a besoin de MySQL ou MariaDB.
 ### Étape 3 : Connexion
 
 Lancez l'application. Sur le poste administrateur, elle met à jour la structure de la base lors de la première connexion. Installez donc chaque nouvelle version sur ce poste en premier.
+
+Sur ce même poste, créez le premier administrateur et enregistrez le fichier du code de récupération qui vous est proposé. Il sert à retrouver l'accès si le mot de passe est perdu.
 
 ---
 
@@ -53,7 +55,7 @@ Cette partie s'adresse aux développeurs ayant reçu l'autorisation écrite du t
 ### 1. Environnement
 
 - Flutter 3.47+
-- MariaDB / MySQL 10.0+
+- MariaDB 10.1+ ou MySQL 5.7+ (testé avec MariaDB 11.8)
 
 ### 2. Installation
 
@@ -67,7 +69,7 @@ flutter pub get
 
 Lors de l'ajout d'une fonctionnalité, placez vos fichiers dans le dossier correspondant sous `lib/screens/` (ex: `lib/screens/billing/`). Extrayez vos widgets complexes dans un sous-dossier `widgets/` local à la fonctionnalité.
 
-### 3. Lancement
+### 4. Lancement
 
 ```bash
 flutter run -d windows # ou linux
