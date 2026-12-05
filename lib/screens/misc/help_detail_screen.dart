@@ -114,11 +114,8 @@ class HelpDetailScreen extends StatelessWidget {
             'Fermer / Annuler',
             'Quitte une fenêtre surgissante ou l\'assistant en cours sans enregistrer.',
             colorScheme),
-        _buildShortcutRow(
-            'F5',
-            'Actualisation',
-            'Force la synchronisation des données avec votre base MySQL.',
-            colorScheme),
+        _buildShortcutRow('F5', 'Actualisation',
+            'Recharge les données depuis la base MySQL.', colorScheme),
         const SizedBox(height: 32),
         _buildInfoCard(
           'Astuce expert',
@@ -133,20 +130,20 @@ class HelpDetailScreen extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildHeader(Icons.verified_user_outlined,
-            'Sécurité de niveau militaire', colorScheme),
+        _buildHeader(Icons.verified_user_outlined, 'Sécurité et sauvegardes',
+            colorScheme),
         const SizedBox(height: 24),
-        _buildSectionTitle('Souveraineté des données'),
+        _buildSectionTitle('Données chez vous'),
         _buildParagraph(
-            'Vos prospects restent CHEZ VOUS. L\'application communique directement avec votre serveur MySQL local. Aucune donnée ne transite par un cloud tiers.'),
+            'Vos prospects restent chez vous. L\'application communique directement avec votre serveur MySQL local. Aucune donnée ne transite par un cloud tiers.'),
         const SizedBox(height: 24),
-        _buildSectionTitle('Chiffrement BCrypt'),
+        _buildSectionTitle('Hachage BCrypt'),
         _buildParagraph(
-            'Les mots de passe des utilisateurs sont hachés avec l\'algorithme BCrypt, garantissant une protection maximale contre les tentatives d\'intrusion.'),
+            'Les mots de passe ne sont jamais enregistrés en clair : ils sont hachés avec BCrypt.'),
         const SizedBox(height: 24),
         _buildSectionTitle('Stratégie de Sauvegarde'),
         _buildParagraph(
-            'Deux options s\'offrent à vous dans les paramètres : la sauvegarde Standard (automatique) et la sauvegarde Personnalisée (pour clé USB ou disque externe).'),
+            'Deux options s\'offrent à vous dans les paramètres : la sauvegarde Standard (dossier par défaut) et la sauvegarde Personnalisée (pour clé USB ou disque externe).'),
         const SizedBox(height: 32),
         _buildInfoCard(
           'Intégrité',
@@ -165,7 +162,7 @@ class HelpDetailScreen extends StatelessWidget {
             colorScheme),
         const SizedBox(height: 24),
         const Text(
-          'Notre équipe technique est à votre disposition pour garantir la pérennité de votre installation.',
+          'Pour une question ou un problème, utilisez l\'un des contacts ci-dessous.',
           style: TextStyle(fontSize: 15, height: 1.5),
         ),
         const SizedBox(height: 32),
